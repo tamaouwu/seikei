@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>政経 直前マスター｜共通テスト政治・経済（履歴保存版）</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="政経マスター">
+<title>政経 直前マスター｜共通テスト政治・経済（追加問題収録版）</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -18,33 +21,15 @@
     --primary-soft: #e0e7ff;
     --emerald: #059669;
     --emerald-soft: #d1fae5;
-    --rose: #e11d48;
-    --rose-soft: #ffe4e6;
     --amber: #d97706;
     --amber-soft: #fef3c7;
+    --rose: #e11d48;
+    --rose-soft: #ffe4e6;
     --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     --radius: 14px;
     --radius-sm: 10px;
   }
-  [data-theme="dark"] {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #334155;
-    --surface-soft: #162032;
-    --text: #f8fafc;
-    --text-muted: #94a3b8;
-    --border: #334155;
-    --primary: #818cf8;
-    --primary-light: #a5b4fc;
-    --primary-soft: #1e1b4b;
-    --emerald: #10b981;
-    --emerald-soft: #064e3b;
-    --rose: #fb7185;
-    --rose-soft: #4c0519;
-    --amber: #fbbf24;
-    --amber-soft: #451a03;
-    --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
@@ -52,46 +37,42 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
-    padding-bottom: 84px;
-    transition: background .2s, color .2s;
+    padding-bottom: 86px;
   }
   button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  textarea, input { font-family: inherit; }
 
   /* Header */
   .app-header {
     position: sticky; top: 0; z-index: 50;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
-    padding: 10px 14px 12px;
+    padding: 10px 14px 10px;
     box-shadow: var(--shadow);
   }
   .header-top {
-    max-width: 880px; margin: 0 auto;
+    max-width: 900px; margin: 0 auto;
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 1rem; color: var(--primary); }
-  .sync-badge {
+  .save-badge {
     font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 99px;
     background: var(--emerald-soft); color: var(--emerald);
-    display: inline-flex; align-items: center; gap: 4px;
+    display: inline-flex; align-items: center; gap: 3px;
   }
-  .sync-badge.saving { background: var(--amber-soft); color: var(--amber); }
-  .sync-badge.local { background: var(--primary-soft); color: var(--primary); }
-
   .header-actions { display: flex; align-items: center; gap: 6px; }
-  .icon-btn {
-    padding: 6px 10px; border-radius: 99px; background: var(--surface-soft);
-    border: 1px solid var(--border);
-    font-size: 0.78rem; font-weight: 700; color: var(--text);
+  .wrong-badge-btn {
+    padding: 6px 11px; border-radius: 99px;
+    background: var(--rose-soft); color: var(--rose);
+    font-size: 0.78rem; font-weight: 800;
     display: inline-flex; align-items: center; gap: 4px;
     transition: transform .1s;
   }
-  .icon-btn:active { transform: scale(0.95); }
-  .wrong-badge-btn { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
+  .wrong-badge-btn:active { transform: scale(0.95); }
 
-  .progress-wrap { max-width: 880px; margin: 8px auto 0; }
+  .progress-wrap { max-width: 900px; margin: 8px auto 0; }
   .progress-meta {
-    display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600;
+    display: flex; justify-content: space-between; font-size: 0.73rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600;
   }
   .progress-bar { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
   .progress-fill {
@@ -100,43 +81,51 @@
   }
 
   /* Container */
-  .container { max-width: 880px; margin: 0 auto; padding: 14px; }
+  .container { max-width: 900px; margin: 0 auto; padding: 14px; }
 
-  /* Bottom Nav (6 tabs) */
+  /* Bottom Nav */
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
     background: var(--surface); border-top: 1px solid var(--border);
     display: grid; grid-template-columns: repeat(6, 1fr);
     padding: 6px 2px env(safe-area-inset-bottom, 6px);
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
   }
   .nav-item {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     padding: 5px 1px; border-radius: 10px; color: var(--text-muted); font-size: 0.62rem; font-weight: 700; gap: 2px;
     transition: color .15s, background .15s;
   }
-  .nav-item .nav-ico { font-size: 1.1rem; line-height: 1; }
+  .nav-item .nav-ico { font-size: 1.12rem; line-height: 1; }
   .nav-item.active { color: var(--primary); background: var(--primary-soft); }
 
-  /* Cards & UI */
+  /* Cards & Buttons */
   .card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
   }
-  .section-title { font-size: 1.02rem; font-weight: 800; margin: 0 0 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .section-title { font-size: 1rem; font-weight: 800; margin: 0 0 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
   .pill {
-    padding: 6px 11px; border-radius: 99px; font-size: 0.76rem; font-weight: 700;
+    padding: 7px 12px; border-radius: 99px; font-size: 0.77rem; font-weight: 700;
     background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border);
     transition: all .15s;
   }
   .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .pill.new-pill { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+  .pill.new-pill.active { background: var(--amber); color: #fff; }
   .pill.warn-pill { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
   .pill.warn-pill.active { background: var(--rose); color: #fff; }
 
+  .new-badge {
+    display: inline-block; padding: 2px 7px; border-radius: 99px;
+    background: var(--amber); color: #fff; font-size: 0.66rem; font-weight: 900; letter-spacing: 0.03em;
+  }
+  .cat-tag { background: var(--primary-soft); color: var(--primary); padding: 3px 9px; border-radius: 99px; font-weight: 700; font-size: 0.7rem; }
+
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 12px 16px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.9rem;
+    padding: 13px 16px; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.92rem;
     transition: transform .1s, opacity .15s;
   }
   .btn:active { transform: scale(0.97); }
@@ -144,27 +133,27 @@
   .btn-primary { background: var(--primary); color: #fff; }
   .btn-emerald { background: var(--emerald); color: #fff; }
   .btn-rose { background: var(--rose); color: #fff; }
+  .btn-amber { background: var(--amber); color: #fff; }
   .btn-outline { background: var(--surface); border: 1.5px solid var(--border); color: var(--text); }
   .btn-block { width: 100%; }
-  .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+  .btn-sm { padding: 8px 12px; font-size: 0.79rem; }
 
   /* Sub-tabs */
   .sub-tabs {
     display: flex; gap: 6px; background: var(--surface-2); padding: 4px; border-radius: 12px; margin-bottom: 14px;
   }
   .sub-tab {
-    flex: 1; padding: 8px 4px; border-radius: 9px; font-size: 0.78rem; font-weight: 700;
+    flex: 1; padding: 9px 4px; border-radius: 9px; font-size: 0.78rem; font-weight: 700;
     color: var(--text-muted); text-align: center; transition: all .15s;
   }
   .sub-tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
   /* Quiz UI */
-  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
-  .cat-tag { background: var(--primary-soft); color: var(--primary); padding: 3px 9px; border-radius: 99px; font-weight: 700; font-size: 0.7rem; }
-  .q-text { font-size: 1.03rem; font-weight: 700; margin: 0 0 16px; line-height: 1.55; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.76rem; color: var(--text-muted); font-weight: 600; flex-wrap: wrap; gap: 6px; }
+  .q-text { font-size: 1.03rem; font-weight: 700; margin: 0 0 16px; line-height: 1.58; }
   .choices { display: flex; flex-direction: column; gap: 10px; }
   .choice-btn {
-    text-align: left; padding: 13px 14px; border-radius: var(--radius-sm);
+    text-align: left; padding: 14px; border-radius: var(--radius-sm);
     background: var(--surface-soft); border: 2px solid var(--border);
     font-size: 0.92rem; font-weight: 600; color: var(--text);
     display: flex; align-items: flex-start; gap: 10px; transition: all .15s;
@@ -182,7 +171,7 @@
   /* OX */
   .ox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
   .ox-btn {
-    padding: 20px 10px; border-radius: var(--radius); font-size: 1.9rem; font-weight: 900;
+    padding: 22px 10px; border-radius: var(--radius); font-size: 1.9rem; font-weight: 900;
     border: 2px solid var(--border); background: var(--surface-soft); transition: all .15s;
     display: flex; flex-direction: column; align-items: center; gap: 4px;
   }
@@ -214,8 +203,8 @@
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     padding: 15px; margin-bottom: 10px; box-shadow: var(--shadow);
   }
-  .red-card.memorized { opacity: 0.7; border-left: 4px solid var(--emerald); }
-  .red-text { font-size: 0.94rem; line-height: 1.85; margin: 6px 0 10px; }
+  .red-card.memorized { opacity: 0.68; border-left: 4px solid var(--emerald); }
+  .red-text { font-size: 0.94rem; line-height: 1.9; margin: 6px 0 10px; }
   .red-mask {
     display: inline-block; padding: 1px 8px; margin: 0 2px; border-radius: 6px;
     background: var(--rose); color: var(--rose); font-weight: 800;
@@ -232,7 +221,7 @@
   .v-uncon { background: var(--rose); color: #fff; }
   .v-other { background: var(--surface-2); color: var(--text-muted); }
 
-  .drill-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-bottom: 12px; }
+  .drill-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; margin-bottom: 12px; }
   .drill-table th, .drill-table td { border: 1px solid var(--border); padding: 7px 5px; text-align: center; }
   .drill-table th { background: var(--primary-soft); color: var(--primary); font-weight: 800; }
   .drill-table td.left { text-align: left; }
@@ -244,13 +233,13 @@
 
   /* Timeline Sort */
   .sort-slot {
-    padding: 11px 13px; border-radius: var(--radius-sm); background: var(--surface-soft);
+    padding: 12px 13px; border-radius: var(--radius-sm); background: var(--surface-soft);
     border: 2px solid var(--border); margin-bottom: 8px; font-weight: 700; font-size: 0.88rem;
     display: flex; align-items: center; gap: 10px; cursor: pointer;
   }
   .sort-slot.selected { border-color: var(--primary); background: var(--primary-soft); }
   .sort-num {
-    min-width: 25px; height: 25px; border-radius: 50%; background: var(--primary); color: #fff;
+    min-width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff;
     display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 800;
   }
   .sort-num.empty { background: var(--border); color: var(--text-muted); }
@@ -273,24 +262,29 @@
     padding: 10px; border-radius: var(--radius-sm); background: var(--surface-soft);
     border: 1px solid var(--border); margin-bottom: 8px; font-size: 0.84rem;
   }
+  .code-textarea {
+    width: 100%; min-height: 72px; padding: 10px; border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border); background: var(--surface-soft); font-size: 0.78rem;
+    color: var(--text); resize: vertical; margin: 8px 0;
+  }
 
   /* Toast & Modal */
   .toast {
-    position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
-    background: var(--text); color: var(--bg); padding: 9px 16px; border-radius: 99px;
+    position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: #fff; padding: 9px 16px; border-radius: 99px;
     font-size: 0.82rem; font-weight: 700; z-index: 120; opacity: 0; pointer-events: none;
-    transition: opacity .25s; box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+    transition: opacity .25s; box-shadow: 0 4px 14px rgba(0,0,0,0.25); white-space: nowrap;
   }
   .toast.show { opacity: 1; }
 
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100;
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 100;
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
   .modal-backdrop.show { display: flex; }
   .modal-box {
     background: var(--surface); border-radius: var(--radius); padding: 20px; max-width: 380px; width: 100%;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
   }
   .modal-actions { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; }
 
@@ -303,13 +297,12 @@
   <div class="header-top">
     <div class="brand">
       <span>📘 政経 直前マスター</span>
-      <span class="sync-badge" id="syncBadge">🔄 読込中</span>
+      <span class="save-badge" id="saveBadge">💾 自動保存中</span>
     </div>
     <div class="header-actions">
-      <button class="icon-btn wrong-badge-btn" id="headerWrongBtn" title="間違えた問題を復習">
+      <button class="wrong-badge-btn" id="headerWrongBtn" title="間違えた問題をすぐ復習">
         🔥 要復習 <span id="wrongCountBadge">0</span>
       </button>
-      <button class="icon-btn" id="themeBtn" title="テーマ切替">🌙</button>
     </div>
   </div>
   <div class="progress-wrap">
@@ -328,7 +321,7 @@
   <button class="nav-item" data-tab="ox"><span class="nav-ico">⭕</span><span>○×</span></button>
   <button class="nav-item" data-tab="red"><span class="nav-ico">🟥</span><span>赤シート</span></button>
   <button class="nav-item" data-tab="cases"><span class="nav-ico">⚖️</span><span>判例16</span></button>
-  <button class="nav-item" data-tab="drill"><span class="nav-ico">⏳</span><span>年表･略語</span></button>
+  <button class="nav-item" data-tab="drill"><span class="nav-ico">📅</span><span>年表･表</span></button>
   <button class="nav-item" data-tab="stats"><span class="nav-ico">📊</span><span>履歴･分析</span></button>
 </nav>
 
@@ -337,7 +330,7 @@
 <div class="modal-backdrop" id="resetModal">
   <div class="modal-box">
     <h3 style="margin:0 0 8px;">学習履歴をすべてリセットしますか？</h3>
-    <p style="margin:0;font-size:0.84rem;color:var(--text-muted);">問題ごとの正誤履歴・要復習リスト・赤シート習得状態・セッションログがすべて初期化されます。</p>
+    <p style="margin:0;font-size:0.84rem;color:var(--text-muted);">問題ごとの正誤履歴・要復習リスト・赤シート習得状態・学習タイムラインがすべて初期化されます。</p>
     <div class="modal-actions">
       <button class="btn btn-outline btn-sm" id="resetCancelBtn">キャンセル</button>
       <button class="btn btn-rose btn-sm" id="resetConfirmBtn">リセットする</button>
@@ -347,52 +340,71 @@
 
 <input type="file" id="importFileInput" accept=".json" style="display:none;">
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+<script>
 /* =========================================================
-   1. 学習データ（ノート・プリント8枚を完全網羅）
+   1. カテゴリー定義
    ========================================================= */
 const CATEGORIES = [
   { id: 'all', name: '全分野' },
-  { id: 'const', name: '憲法・人権・判例' },
-  { id: 'pol', name: '政治制度・国会・選挙' },
-  { id: 'econ', name: '経済・金融・企業・財政' },
-  { id: 'intl', name: '国際政治・軍縮・安保' },
-  { id: 'abbr', name: '英略語・環境・思想' }
+  { id: 'const', name: '憲法・政治' },
+  { id: 'econ', name: '経済・金融' },
+  { id: 'intl', name: '国際政治・軍縮' },
+  { id: 'labor', name: '労働・消費者・社会' },
+  { id: 'bop', name: '国際収支・貿易' },
+  { id: 'ethics', name: '倫理・心理' }
 ];
 
-// 4択クイズ (56問)
+/* =========================================================
+   2. 4択クイズデータ（全78問：新規22問 + 既存56問）
+   ========================================================= */
 const QUIZ_DATA = [
-  // 憲法・人権・判例 (12)
+  // ★★★ 新規追加分 22問 (isNew: true) ★★★
+  { id:'nq1', isNew:true, cat:'const', q:'裁判官を罷免する権限を持ち、衆議院・参議院の両院議員から構成されて国会に設置される機関はどれか。', a:'弾劾裁判所', o:['弾劾裁判所','最高裁判所大法廷','法務省検察審査会','内閣法制局'], exp:'弾劾裁判所は国会に設置され、衆議院・参議院の両院議員で構成されます。罷免の訴追を受けた裁判官を裁判し、罷免する権限を持ちます。' },
+  { id:'nq2', isNew:true, cat:'labor', q:'消費者の権利や自立支援を定め、消費者団体訴訟制度の導入など消費者政策の柱となる法律はどれか。', a:'消費者基本法', o:['消費者基本法','独占禁止法','製造物責任法（PL法）','特定商取引法'], exp:'消費者基本法は消費者政策の基本理念や消費者団体訴訟制度の推進などを定めます。なお、事業者の不当行為（不実告知など）による契約取消しは消費者契約法に基づきます。' },
+  { id:'nq3', isNew:true, cat:'labor', q:'製品の「欠陥」によって被害が生じた場合、事業者に過失がなくても損害賠償責任を負う「無過失責任」を定めた法律はどれか。', a:'製造物責任法（PL法）', o:['消費者基本法','製造物責任法（PL法）','特定商取引法','景品表示法'], exp:'PL法（製造物責任法）では、被害者が事業者の「過失」を証明しなくても、製品の「欠陥」と被害の因果関係を証明すれば賠償を求められる「無過失責任」が採用されています。' },
+  { id:'nq4', isNew:true, cat:'labor', q:'訪問販売など悪質な勧誘・販売を規制し、一定期間内であれば無条件で契約を解除できる「クーリング・オフ」制度を定めた法律はどれか。', a:'特定商取引法', o:['特定商取引法','製造物責任法（PL法）','消費者基本法','労働基準法'], exp:'特定商取引法は訪問販売・電話勧誘販売・マルチ商法などを規制し、消費者が冷静に考え直して無条件で契約解除できる「クーリング・オフ」制度を定めています。' },
+  { id:'nq5', isNew:true, cat:'labor', q:'労働組合の争議行為や組織形態に関する記述として正しいものはどれか。', a:'正当な争議行為であれば、刑事上・民事上の責任が免除される', o:['正当な争議行為であっても、会社への損害賠償責任（民事責任）は免除されない','正当な争議行為であれば、刑事上・民事上の責任が免除される','パート・アルバイトなどの非正規雇用労働者は労働組合を結成できない','日本は企業横断的な産業別労働組合が主流である'], exp:'労働組合法により、正当な争議行為は刑事上・民事上の責任が免除されます。また、パート・アルバイト等の非正規雇用労働者も労働組合を結成・加入できます。' },
+  { id:'nq6', isNew:true, cat:'labor', q:'日本とアメリカの労働組合の組織形態の組み合わせとして正しいものはどれか。', a:'日本＝企業別労働組合、アメリカ＝産業別労働組合', o:['日本＝産業別労働組合、アメリカ＝企業別労働組合','日本＝企業別労働組合、アメリカ＝産業別労働組合','日本＝職能別労働組合、アメリカ＝企業別労働組合','日本＝地域別労働組合、アメリカ＝職業別労働組合'], exp:'日本は企業ごとに組織される「企業別労働組合」、アメリカは企業横断的な「産業別労働組合」が一般的です。' },
+  { id:'nq7', isNew:true, cat:'labor', q:'日本型雇用慣行の変化に関する記述として正しいものはどれか。', a:'年功序列型賃金はバブル経済崩壊後に成果主義へ移行し、労働組合の組織率は20%未満に低下している', o:['終身雇用制が強化され、非正規雇用労働者の割合は大幅に減少した','年功序列型賃金はバブル経済崩壊後に成果主義へ移行し、労働組合の組織率は20%未満に低下している','企業別労働組合の組織率は近年上昇傾向にあり、50%を超えている','成果主義は高度経済成長期に導入され、バブル崩壊後に年功序列へ回帰した'], exp:'日本型雇用慣行（終身雇用・年功序列・企業別組合）は、非正規雇用の増加、成果主義の導入、組合組織率の低下（20%未満）へと変化しています。' },
+  { id:'nq8', isNew:true, cat:'const', q:'抑留または拘禁された後、無罪の裁判を受けたときに国に対して補償を求めることができる権利（憲法第40条）は何か。', a:'刑事補償請求権', o:['国家賠償請求権','刑事補償請求権','裁判を受ける権利','請願権'], exp:'抑留・拘禁後に無罪判決を受けた場合に国へ補償を求めるのが「刑事補償請求権」（憲法40条）です。' },
+  { id:'nq9', isNew:true, cat:'const', q:'公務員の不法行為によって損害を受けたときに、国または公共団体に対して賠償を求めることができる権利（憲法第17条）は何か。', a:'国家賠償請求権', o:['刑事補償請求権','国家賠償請求権','生存権','財産権'], exp:'公務員の不法行為による損害について国または公共団体へ賠償を求めるのが「国家賠償請求権」（憲法17条）です。刑事補償請求権（無罪判決）と混同しないようにしましょう。' },
+  { id:'nq10', isNew:true, cat:'const', q:'男女の候補者の数をできる限り均等にすることを促す「候補者男女均等法」の特徴として正しいものはどれか。', a:'政党に努力を促す理念法であり、罰則規定はない', o:['男女同数にしない政党には政党交付金を全額停止する罰則がある','政党に努力を促す理念法であり、罰則規定はない','衆議院の小選挙区のみに適用され、地方議会には適用されない','女性候補者の比率を必ず50%以上にすることを義務付けている'], exp:'候補者男女均等法（政治分野における男女共同参画推進法）は、男女の候補者数をできる限り均等にするよう促す法律ですが、罰則規定はありません。' },
+  { id:'nq11', isNew:true, cat:'const', q:'日本国憲法第50条（国会議員の不逮捕特権）において、国会の「会期前」に逮捕された議員の扱いとして正しいものはどれか。', a:'衆議院または参議院（その議院）の要求があれば、会期中は釈放しなければならない', o:['会期前に逮捕された場合は、議院の要求があっても会期中は釈放されない','衆議院または参議院（その議院）の要求があれば、会期中は釈放しなければならない','内閣総理大臣の許可があれば、自動的に釈放される','現行犯であっても会期中はいっさい逮捕できない'], exp:'憲法50条により、会期前に逮捕された議員でも、その所属議院の要求があれば会期中は釈放しなければなりません。' },
+  { id:'nq12', isNew:true, cat:'const', q:'衆議院議員総選挙において、各都道府県の議席数を「人口比率」により反映させる配分方式は何か。', a:'アダムズ方式', o:['ドント方式','アダムズ方式','サン＝ラグ方式','最大剰余方式'], exp:'アダムズ方式は、衆議院小選挙区の各都道府県への定数配分において「一票の格差」を是正し、人口比率をより正確に反映させる方式です。' },
+  { id:'nq13', isNew:true, cat:'const', q:'参議院議員通常選挙の比例代表において、政党が指定した候補者を個人名得票数にかかわらず優先的に当選させる仕組みは何か。', a:'特定枠', o:['重複立候補制度','特定枠','惜敗率制度','アダムズ方式'], exp:'特定枠は参議院比例代表で導入され、合区の対象となった地域の代表などを優先的に当選させるために活用されています。' },
+  { id:'nq14', isNew:true, cat:'const', q:'参議院議員通常選挙の選挙区で「合区」となって一つの選挙区を構成している県の組み合わせとして正しいものはどれか。', a:'「鳥取県・島根県」と「徳島県・高知県」', o:['「鳥取県・岡山県」と「香川県・愛媛県」','「鳥取県・島根県」と「徳島県・高知県」','「青森県・秋田県」と「佐賀県・長崎県」','「福井県・石川県」と「宮崎県・鹿児島県」'], exp:'参議院選挙区の合区は「鳥取県・島根県」と「徳島県・高知県」の2か所です。' },
+  { id:'nq15', isNew:true, cat:'bop', q:'国際収支表において、複式計上の原則から常に成立する関係式はどれか。（①経常収支、②資本移転等収支、③金融収支、④誤差脱漏）', a:'① ＋ ② − ③ ＋ ④ ＝ 0', o:['① ＋ ② ＋ ③ ＋ ④ ＝ 0','① ＋ ② − ③ ＋ ④ ＝ 0','① − ② ＋ ③ − ④ ＝ 0','① ＋ ③ − ② ＋ ④ ＝ 0'], exp:'国際収支は複式計上されるため、必ず「①経常収支 ＋ ②資本移転等収支 − ③金融収支 ＋ ④誤差脱漏 ＝ 0」となります。' },
+  { id:'nq16', isNew:true, cat:'bop', q:'日本の国際収支の「経常収支」を構成する3項目のうち、利子・配当などの投資収益が大部分を占め、近年の日本で最大の黒字要因となっているのはどれか。', a:'第一次所得収支', o:['貿易・サービス収支','第一次所得収支','第二次所得収支','資本移転等収支'], exp:'第一次所得収支は雇用者報酬と投資収益（利子・配当など）からなり、日本の経常収支黒字を支える最大の柱（2024年は＋40兆4,052億円）です。' },
+  { id:'nq17', isNew:true, cat:'bop', q:'国際収支の「第二次所得収支」に含まれる項目の例として最も適切なものはどれか。', a:'消費財に関わる無償資金協力、国際機関への拠出金、労働者送金など', o:['商品の輸出入代金','企業買収や海外工場建設などの直接投資','道路建設など資本形成になる無償資金協力','消費財に関わる無償資金協力、国際機関への拠出金、労働者送金など'], exp:'資本形成にならない無償資金協力や国際機関拠出金、労働者送金は「第二次所得収支」。道路建設など資本形成になる無償資金協力は「資本移転等収支」です。' },
+  { id:'nq18', isNew:true, cat:'bop', q:'国際収支における「金融収支」の計算式として正しいものはどれか。', a:'対外資産の増加 − 対外負債の増加（海外への投資 − 投資受け入れ）', o:['対外負債の増加 − 対外資産の増加','対外資産の増加 − 対外負債の増加（海外への投資 − 投資受け入れ）','輸出額 − 輸入額','第一次所得収支 ＋ 第二次所得収支'], exp:'金融収支＝対外資産の増加−対外負債の増加（海外への投資−海外からの投資受け入れ）。直接投資・証券投資・金融派生商品・その他投資・外貨準備が含まれます。' },
+  { id:'nq19', isNew:true, cat:'bop', q:'対外純資産がプラスの「債権国」のうち、貿易・サービス収支は赤字だが第一次所得収支の黒字がそれを上回っている段階（近年の日本など）を何というか。', a:'成熟した債権国', o:['未成熟な債権国','成熟した債権国','未成熟な債務国','成熟した債務国'], exp:'貿易・サービス収支も第一次所得収支も両方黒字なら「未成熟な債権国」（例：ドイツ）、貿易・サービス収支が赤字で第一次所得収支の黒字が上回るなら「成熟した債権国」（例：日本）です。' },
+  { id:'nq20', isNew:true, cat:'bop', q:'2023年の国際収支データにおいて、貿易・サービス収支と第一次所得収支の両方が大幅な黒字であり「未成熟な債権国」に該当する国はどこか。', a:'ドイツ', o:['日本','アメリカ','ドイツ','イギリス'], exp:'2023年のドイツは経常収支＋278,500（貿易・サービス＋192,845、第一次所得＋155,426、ともに100万ドル）と両方黒字の「未成熟な債権国」です。' },
+  { id:'nq21', isNew:true, cat:'bop', q:'2023年のアメリカの国際収支（経常収支−905,378、金融収支−924,133[100万ドル]）の特徴として正しいものはどれか。', a:'巨額の貿易・サービス赤字を抱え、海外から国債や株式を買ってもらう投資受け入れで資金を調達している', o:['貿易・サービス収支が世界最大の黒字である','巨額の貿易・サービス赤字を抱え、海外から国債や株式を買ってもらう投資受け入れで資金を調達している','金融収支が大幅なプラス（海外への投資超過）である','第一次所得収支が大幅な赤字である'], exp:'アメリカは貿易・サービス収支が巨額の赤字（−784,891）で、金融収支も大幅マイナス（−924,133＝海外から米国債・米株を大量に買ってもらう投資受け入れ超過）です。' },
+  { id:'nq22', isNew:true, cat:'bop', q:'2023年の中国の国際収支の特徴として正しいものはどれか。', a:'貿易・サービス収支が大幅な黒字である一方、第一次所得収支は赤字であり、金融収支はプラスである', o:['貿易・サービス収支が赤字で、第一次所得収支が大幅な黒字である','貿易・サービス収支が大幅な黒字である一方、第一次所得収支は赤字であり、金融収支はプラスである','経常収支・金融収支ともに大幅な赤字である','第二次所得収支が大幅な赤字である'], exp:'2023年の中国は貿易・サービス収支＋386,063の巨額黒字、第一次所得収支−148,242の赤字、金融収支＋214,243（海外への工場建設などの投資超過）です。' },
+
+  // ■ 既存56問（カテゴリー再編済み）
   { id:'q1', cat:'const', q:'日本国憲法の「憲法尊重擁護義務」を直接負っているのは誰か。', a:'公務員（天皇・国務大臣・国会議員・裁判官その他公務員）', o:['すべての日本国民','公務員（天皇・国務大臣・国会議員・裁判官その他公務員）','内閣総理大臣のみ','18歳以上の有権者'], exp:'近代立憲主義に基づき、権力濫用を防止するため、憲法を尊重し擁護する義務は公務員が負います。' },
   { id:'q2', cat:'const', q:'「内心の自由」と「表現の自由」の制約に関する説明として正しいものはどれか。', a:'内心の自由は内心にとどまる限り制約されないが、表現の自由は公共の福祉から制約される場合がある', o:['どちらも公共の福祉による制約を一切受けない','内心の自由は内心にとどまる限り制約されないが、表現の自由は公共の福祉から制約される場合がある','内心の自由も法律で制限できるが、表現の自由は絶対無制約である','ヘイトスピーチ解消法には厳しい刑事罰が定められている'], exp:'内心の自由は絶対的ですが、表現の自由はヘイトスピーチや名誉毀損など公共の福祉の観点から制約される場合があります。なおヘイトスピーチ解消法に罰則はありません。' },
   { id:'q3', cat:'const', q:'「実質的平等（結果の平等）」の例として最も適切な組み合わせはどれか。', a:'累進課税制度・生活保護', o:['1人1票・消費税','累進課税制度・生活保護','普通選挙・男女同権','比例代表制・消費税'], exp:'機会の平等（形式的平等）は1人1票や消費税など。結果の平等（実質的平等）は累進課税や生活保護など格差是正を目指すものです。' },
-  { id:'q4', cat:'const', q:'民法改正により成年年齢が18歳となったことによる「成年になる意味」として正しいものはどれか。', a:'一人で有効な契約ができ、親権に服することがなくなる', o:['飲酒・喫煙が可能になる','一人で有効な契約ができ、親権に服することがなくなる','国民年金の納付義務が発生する','参議院議員の被選挙権を得る'], exp:'18歳で成年になると①一人で有効な契約をすることができる、②親権に服することがなくなる、の2点が重要です。' },
+  { id:'q4', cat:'labor', q:'民法改正により成年年齢が18歳となったことによる「成年になる意味」として正しいものはどれか。', a:'一人で有効な契約ができ、親権に服することがなくなる', o:['飲酒・喫煙が可能になる','一人で有効な契約ができ、親権に服することがなくなる','国民年金の納付義務が発生する','参議院議員の被選挙権を得る'], exp:'18歳で成年になると①一人で有効な契約をすることができる、②親権に服することがなくなる、の2点が重要です。' },
   { id:'q5', cat:'const', q:'法的拘束力をもつ「国際人権規約」において、A規約とB規約の内容の組み合わせとして正しいものはどれか。', a:'A規約＝社会権、B規約＝自由権', o:['A規約＝自由権、B規約＝社会権','A規約＝社会権、B規約＝自由権','A規約＝参政権、B規約＝請求権','A規約＝環境権、B規約＝知る権利'], exp:'国際人権規約は法的拘束力があり、A規約が社会権、B規約が自由権です。' },
-  { id:'q6', cat:'const', q:'2009年改正後の「臓器移植法」の内容として正しいものはどれか。', a:'本人の意思が不明でも家族の書面承諾があれば提供でき、15歳未満からの提供も可能になった', o:['本人の書面による意思表示がなければ絶対に提供できない','親族への優先提供は一切認められていない','本人の意思が不明でも家族の書面承諾があれば提供でき、15歳未満からの提供も可能になった','15歳以上の本人の意思表示が必須となった'], exp:'改正後は①本人意思不明でも家族の書面承諾で提供可、②親族への優先提供可（条件あり）、③家族承諾により15歳未満からの提供も可となりました。' },
+  { id:'q6', cat:'labor', q:'2009年改正後の「臓器移植法」の内容として正しいものはどれか。', a:'本人の意思が不明でも家族の書面承諾があれば提供でき、15歳未満からの提供も可能になった', o:['本人の書面による意思表示がなければ絶対に提供できない','親族への優先提供は一切認められていない','本人の意思が不明でも家族の書面承諾があれば提供でき、15歳未満からの提供も可能になった','15歳以上の本人の意思表示が必須となった'], exp:'改正後は①本人意思不明でも家族の書面承諾で提供可、②親族への優先提供可（条件あり）、③家族承諾により15歳未満からの提供も可となりました。' },
   { id:'q7', cat:'const', q:'アイヌ政策に関する法律の変遷を古い順に並べたものはどれか。', a:'北海道旧土人保護法 → アイヌ文化振興法 → アイヌ施策推進法', o:['北海道旧土人保護法 → アイヌ施策推進法 → アイヌ文化振興法','北海道旧土人保護法 → アイヌ文化振興法 → アイヌ施策推進法','アイヌ文化振興法 → 北海道旧土人保護法 → アイヌ施策推進法','アイヌ施策推進法 → アイヌ文化振興法 → 北海道旧土人保護法'], exp:'1899年北海道旧土人保護法（同化政策）→1997年アイヌ文化振興法（文化振興のみ・先住権なし）→2019年アイヌ施策推進法（先住民族明記・差別禁止）。', goro:'保護 → 文化 → 誇り' },
   { id:'q8', cat:'const', q:'次のうち、最高裁判所によって「違憲判決」が下されたものはどれか。', a:'愛媛玉ぐし料訴訟', o:['三菱樹脂訴訟','津地鎮祭訴訟','愛媛玉ぐし料訴訟','朝日訴訟'], exp:'愛媛玉ぐし料訴訟は靖国神社への玉ぐし料公金支出を政教分離原則違反で「違憲」としました。津地鎮祭訴訟は合憲です。' },
   { id:'q9', cat:'const', q:'薬局開設の距離制限が憲法第22条の職業選択の自由に反するとして違憲判決が下された訴訟はどれか。', a:'薬事法距離制限訴訟', o:['薬事法距離制限訴訟','堀木訴訟','大阪空港公害訴訟','外務省公電漏洩事件'], exp:'薬事法距離制限訴訟では、距離制限は合理性を欠き憲法22条の職業選択の自由に反するとして違憲と判断されました。' },
   { id:'q10', cat:'const', q:'「憲法13条を根拠にプライバシーの権利を認めた」東京地裁の判決はどの事件か。', a:'「宴のあと」事件', o:['外務省公電漏洩事件','「宴のあと」事件','大阪空港公害訴訟','三菱樹脂訴訟'], exp:'「宴のあと」事件は小説のモデルに対するプライバシー侵害が問われ、東京地裁が憲法13条を根拠にプライバシーの権利を認めました。' },
   { id:'q11', cat:'const', q:'女性の再婚禁止期間（民法）に関する最高裁の違憲判決の内容として正しいものはどれか。', a:'6か月とする規定のうち、100日を超えて禁止する部分は違憲', o:['再婚禁止期間を1日でも設けること自体が違憲','6か月とする規定のうち、100日を超えて禁止する部分は違憲','100日以内であれば違憲だが6か月なら合憲','再婚禁止期間は国の裁量であり合憲'], exp:'最高裁は、民法の再婚禁止期間6か月のうち「100日を超えて禁止する部分」を違憲と判断しました。' },
   { id:'q12', cat:'const', q:'在外邦人の国民審査に関する最高裁判決で、違反するとされた憲法の条文・権利はどれか。', a:'憲法第15条（公務員の選定・罷免権）', o:['憲法第14条（法の下の平等）','憲法第15条（公務員の選定・罷免権）','憲法第21条（表現の自由）','憲法第25条（生存権）'], exp:'国民審査法に在外邦人の規定がないことは、憲法15条の公務員の選定・罷免権に反するとして違憲と判断されました。' },
-
-  // 政治制度・国会・選挙 (9)
-  { id:'q13', cat:'pol', q:'衆議院の優越において、予算・条約の自然成立に必要な参議院の議決日数は何日か。', a:'30日', o:['10日','30日','60日','90日'], exp:'法律案は60日（再可決は出席の3分の2以上）、予算・条約は30日、内閣総理大臣の指名は10日です。', goro:'ほう（法）ろく（60）、よじょう（予・条）みそ（30）、そう（総理）とう（10）' },
-  { id:'q14', cat:'pol', q:'国会の議決等で「総議員」が要件となる3つの組み合わせとして正しいものはどれか。', a:'定足数・憲法改正の発議・臨時会の召集要求', o:['定足数・憲法改正の発議・臨時会の召集要求','法律案の再可決・議員の除名・秘密会','内閣不信任決議・予算議決・条約承認','資格争訟・定足数・議員の除名'], exp:'「総議員」が要件なのは①定足数（1/3以上）、②憲法改正の発議（2/3以上）、③臨時会の召集要求（1/4以上）の3つのみ。それ以外はすべて「出席議員」です。' },
-  { id:'q15', cat:'pol', q:'「出席議員の3分の2以上」の賛成が必要な4つに含まれないものはどれか。', a:'憲法改正の発議', o:['法律案の再可決（衆議院）','議員の除名','秘密会の開会','憲法改正の発議'], exp:'憲法改正の発議は「総議員の3分の2以上」です。出席議員の2/3以上は①再可決②除名③資格争訟④秘密会の4つです。', goro:'再除の資格は秘密の4つ' },
-  { id:'q16', cat:'pol', q:'国会の「公聴会」について、開催が義務付けられているものはどれか。', a:'総予算および重要な歳入法案', o:['すべての法律案','総予算および重要な歳入法案','憲法改正案のみ','条約の承認案件'], exp:'総予算および重要な歳入法案については公聴会の開催義務があります。それ以外は任意で開けます。' },
-  { id:'q17', cat:'pol', q:'インターネット選挙運動において、一般の「有権者」に認められているものはどれか。', a:'ホームページやSNSを利用した選挙運動', o:['電子メールを使った選挙運動','有料インターネット広告の掲載','ホームページやSNSを利用した選挙運動','戸別訪問による投票依頼'], exp:'有権者はホームページ・SNSは○ですが、電子メール・ネット広告は×です。戸別訪問も禁止です。' },
-  { id:'q18', cat:'pol', q:'インターネット選挙運動における「ネット広告」のルールとして正しいものはどれか。', a:'政党が有料広告を貼るのは○だが、候補者個人や有権者は×', o:['政党・候補者・有権者すべて○','政党が有料広告を貼るのは○だが、候補者個人や有権者は×','候補者個人のみ○で政党は×','すべて完全に禁止されている'], exp:'ネット広告は原則×ですが、政党が有料広告（HP誘導等）を掲載することだけは認められています。' },
-  { id:'q19', cat:'pol', q:'日本の衆議院議員選挙において、実際に選挙無効判決が出された事例はどれか。', a:'1942年の鹿児島2区のみ', o:['これまで1件もない','1942年の鹿児島2区のみ','戦後の1976年千葉県1区のみ','2009年以降に3件ある'], exp:'衆議院選挙の無効判決は1942年の鹿児島2区のみ（原則なし）です。' },
-  { id:'q20', cat:'pol', q:'知的財産高等裁判所は、どの裁判所の特別支部として設置されているか。', a:'東京高等裁判所', o:['最高裁判所','東京地方裁判所','東京高等裁判所','大阪高等裁判所'], exp:'知的財産高等裁判所（知財高裁）は東京高等裁判所の特別支部です。' },
-  { id:'q21', cat:'pol', q:'地方債の発行手続きは、2006年に国の許可制から何へ移行したか。', a:'国との事前協議制', o:['完全届出制','国との事前協議制','地方議会の単独決定制','総務大臣の事後承認制'], exp:'地方分権の流れの中で、地方債は2006年に国との許可制から「国との事前協議制」へ移行しました。' },
-
-  // 経済・金融・企業・財政 (16)
-  { id:'q22', cat:'econ', q:'公的年金において、現役世代の減少や平均寿命の伸びを勘案して給付水準を自動的に抑制する仕組みは何か。', a:'マクロ経済スライド', o:['ビルトイン・スタビライザー','マクロ経済スライド','ペイオフ','トリクルダウン'], exp:'賃金や物価に応じて年金を改定する際、現役世代の減少や平均寿命の伸びを勘案して給付水準を自動抑制するのがマクロ経済スライドです。' },
+  { id:'q13', cat:'const', q:'衆議院の優越において、予算・条約の自然成立に必要な参議院の議決日数は何日か。', a:'30日', o:['10日','30日','60日','90日'], exp:'法律案は60日（再可決は出席の3分の2以上）、予算・条約は30日、内閣総理大臣の指名は10日です。', goro:'ほう（法）ろく（60）、よじょう（予・条）みそ（30）、そう（総理）とう（10）' },
+  { id:'q14', cat:'const', q:'国会の議決等で「総議員」が要件となる3つの組み合わせとして正しいものはどれか。', a:'定足数・憲法改正の発議・臨時会の召集要求', o:['定足数・憲法改正の発議・臨時会の召集要求','法律案の再可決・議員の除名・秘密会','内閣不信任決議・予算議決・条約承認','資格争訟・定足数・議員の除名'], exp:'「総議員」が要件なのは①定足数（1/3以上）、②憲法改正の発議（2/3以上）、③臨時会の召集要求（1/4以上）の3つのみ。それ以外はすべて「出席議員」です。' },
+  { id:'q15', cat:'const', q:'「出席議員の3分の2以上」の賛成が必要な4つに含まれないものはどれか。', a:'憲法改正の発議', o:['法律案の再可決（衆議院）','議員の除名','秘密会の開会','憲法改正の発議'], exp:'憲法改正の発議は「総議員の3分の2以上」です。出席議員の2/3以上は①再可決②除名③資格争訟④秘密会の4つです。', goro:'再除の資格は秘密の4つ' },
+  { id:'q16', cat:'const', q:'国会の「公聴会」について、開催が義務付けられているものはどれか。', a:'総予算および重要な歳入法案', o:['すべての法律案','総予算および重要な歳入法案','憲法改正案のみ','条約の承認案件'], exp:'総予算および重要な歳入法案については公聴会の開催義務があります。それ以外は任意で開けます。' },
+  { id:'q17', cat:'const', q:'インターネット選挙運動において、一般の「有権者」に認められているものはどれか。', a:'ホームページやSNSを利用した選挙運動', o:['電子メールを使った選挙運動','有料インターネット広告の掲載','ホームページやSNSを利用した選挙運動','戸別訪問による投票依頼'], exp:'有権者はホームページ・SNSは○ですが、電子メール・ネット広告は×です。戸別訪問も禁止です。' },
+  { id:'q18', cat:'const', q:'インターネット選挙運動における「ネット広告」のルールとして正しいものはどれか。', a:'政党が有料広告を貼るのは○だが、候補者個人や有権者は×', o:['政党・候補者・有権者すべて○','政党が有料広告を貼るのは○だが、候補者個人や有権者は×','候補者個人のみ○で政党は×','すべて完全に禁止されている'], exp:'ネット広告は原則×ですが、政党が有料広告（HP誘導等）を掲載することだけは認められています。' },
+  { id:'q19', cat:'const', q:'日本の衆議院議員選挙において、実際に選挙無効判決が出された事例はどれか。', a:'1942年の鹿児島2区のみ', o:['これまで1件もない','1942年の鹿児島2区のみ','戦後の1976年千葉県1区のみ','2009年以降に3件ある'], exp:'衆議院選挙の無効判決は1942年の鹿児島2区のみ（原則なし）です。' },
+  { id:'q20', cat:'const', q:'知的財産高等裁判所は、どの裁判所の特別支部として設置されているか。', a:'東京高等裁判所', o:['最高裁判所','東京地方裁判所','東京高等裁判所','大阪高等裁判所'], exp:'知的財産高等裁判所（知財高裁）は東京高等裁判所の特別支部です。' },
+  { id:'q21', cat:'const', q:'地方債の発行手続きは、2006年に国の許可制から何へ移行したか。', a:'国との事前協議制', o:['完全届出制','国との事前協議制','地方議会の単独決定制','総務大臣の事後承認制'], exp:'地方分権の流れの中で、地方債は2006年に国との許可制から「国との事前協議制」へ移行しました。' },
+  { id:'q22', cat:'labor', q:'公的年金において、現役世代の減少や平均寿命の伸びを勘案して給付水準を自動的に抑制する仕組みは何か。', a:'マクロ経済スライド', o:['ビルトイン・スタビライザー','マクロ経済スライド','ペイオフ','トリクルダウン'], exp:'賃金や物価に応じて年金を改定する際、現役世代の減少や平均寿命の伸びを勘案して給付水準を自動抑制するのがマクロ経済スライドです。' },
   { id:'q23', cat:'econ', q:'金融市場のうち、金融機関がごく短期間の貸し借りで資金の過不足を調整するコール市場などが含まれるのはどれか。', a:'短期金融市場', o:['長期金融市場','短期金融市場','資本市場','証券市場'], exp:'株式市場や公社債市場などの証券市場が「長期金融市場」、コール市場などが「短期金融市場」です。' },
   { id:'q24', cat:'econ', q:'預金を受け入れず、貸し出しのみを行う金融機関（消費者金融やクレジットカード会社など）を何というか。', a:'ノンバンク', o:['ノンバンク','メガバンク','信託銀行','中央銀行'], exp:'ノンバンクは預金の受け入れを行わず、融資（貸し出し）業務のみを行う金融機関です。' },
   { id:'q25', cat:'econ', q:'銀行が破綻したときに、預金の元本1,000万円とその利息までを保証する制度を何というか。', a:'ペイオフ', o:['ペイオフ','セーフガード','ディスクロージャー','コーポレートガバナンス'], exp:'ペイオフ（預金保険制度）は銀行破綻時に元本1,000万円とその利息を保証します。' },
@@ -406,13 +418,11 @@ const QUIZ_DATA = [
   { id:'q33', cat:'econ', q:'GDPデフレーターの計算式と、100より小さいときの経済状態の組み合わせとして正しいものはどれか。', a:'(名目GDP ÷ 実質GDP) × 100、100より小さい＝デフレ', o:['(実質GDP ÷ 名目GDP) × 100、100より小さい＝デフレ','(名目GDP ÷ 実質GDP) × 100、100より小さい＝インフレ','(名目GDP ÷ 実質GDP) × 100、100より小さい＝デフレ','(名目GDP − 実質GDP) × 100、100より小さい＝インフレ'], exp:'GDPデフレーター＝(名目GDP÷実質GDP)×100。100未満ならデフレ、100超ならインフレを示します。' },
   { id:'q34', cat:'econ', q:'国民所得（NI）を求める計算式として正しいものはどれか。', a:'NNP − (間接税 − 補助金)', o:['GNP − 固定資本減耗','GDP ＋ 海外からの純所得','NNP − (間接税 − 補助金)','国内の総生産額 − 中間生産物'], exp:'NNP＝GNP−固定資本減耗、NI＝NNP−(間接税−補助金)です。' },
   { id:'q35', cat:'econ', q:'日本の実質経済成長率が「戦後初のマイナス成長」を記録したのは何年か。', a:'1974年', o:['1971年','1973年','1974年','1985年'], exp:'1973年の第一次石油危機（消費者物価20%以上上昇）を受け、翌1974年に戦後初のマイナス成長となりました。', goro:'いくなよ…（1974）' },
-  { id:'q36', cat:'econ', q:'日本の貿易収支の推移として正しいものはどれか。', a:'2011〜2015年に赤字となった後回復したが、2022〜2023年に円安などで再び赤字となった', o:['1990年代から現在まで一貫して大幅な黒字を維持している','2008年のリーマンショック以降、一度も黒字になっていない','2011〜2015年に赤字となった後回復したが、2022〜2023年に円安などで再び赤字となった','2022〜2023年は円安の影響で過去最大の黒字となった'], exp:'90年代まで大黒字→2008年リーマンショックで減少→2011〜2015年赤字→徐々に回復→2022〜2023年円安・資源高などで赤字。' },
-  { id:'q37', cat:'econ', q:'発電時に発生する熱を冷暖房や給湯などに有効利用する仕組みを何というか。', a:'コージェネレーション', o:['スマートグリッド','カーボンニュートラル','コージェネレーション','バイオマス'], exp:'ICTで電力制御＝スマートグリッド、CO2実質ゼロ＝カーボンニュートラル、発電時の熱利用＝コージェネレーション、生物由来＝バイオマス。' },
-
-  // 国際政治・軍縮・安保 (11)
+  { id:'q36', cat:'bop', q:'日本の貿易収支の推移として正しいものはどれか。', a:'2011〜2015年に赤字となった後回復したが、2022〜2023年に円安などで再び赤字となった', o:['1990年代から現在まで一貫して大幅な黒字を維持している','2008年のリーマンショック以降、一度も黒字になっていない','2011〜2015年に赤字となった後回復したが、2022〜2023年に円安などで再び赤字となった','2022〜2023年は円安の影響で過去最大の黒字となった'], exp:'90年代まで大黒字→2008年リーマンショックで減少→2011〜2015年赤字→徐々に回復→2022〜2023年円安・資源高などで赤字。' },
+  { id:'q37', cat:'labor', q:'発電時に発生する熱を冷暖房や給湯などに有効利用する仕組みを何というか。', a:'コージェネレーション', o:['スマートグリッド','カーボンニュートラル','コージェネレーション','バイオマス'], exp:'ICTで電力制御＝スマートグリッド、CO2実質ゼロ＝カーボンニュートラル、発電時の熱利用＝コージェネレーション、生物由来＝バイオマス。' },
   { id:'q38', cat:'intl', q:'国連安全保障理事会の「実質事項」の議決要件として正しいものはどれか。', a:'すべての常任理事国を含む9理事国の賛成', o:['9理事国の賛成（常任理事国を問わない）','すべての常任理事国を含む9理事国の賛成','全15理事国の全会一致','出席国の3分の2以上の賛成'], exp:'手続き事項は9理事国の賛成。実質事項はすべての常任理事国を含む9理事国の賛成（拒否権あり）です。' },
   { id:'q39', cat:'intl', q:'2022年に国連総会で採択された、常任理事国の拒否権に関する決議の内容は何か。', a:'常任理事国が拒否権を行使した際、総会において説明を求める', o:['拒否権を完全に廃止する','常任理事国を10か国に増やす','常任理事国が拒否権を行使した際、総会において説明を求める','拒否権行使には3か国以上の同意を必須とする'], exp:'2022年、常任理事国が拒否権を行使した際、国連総会でその理由の説明を求める決議が採択されました。' },
-  { id:'q40', cat:'intl', q:'1992年にリオデジャネイロで開催され、「アジェンダ21」や「気候変動枠組み条約」が採択された会議はどれか。', a:'地球サミット（国連環境開発会議）', o:['国連人間環境会議','地球サミット（国連環境開発会議）','持続可能な開発に関する世界首脳会議','京都会議（COP3）'], exp:'1972年ストックホルム（人間環境会議・UNEP設立）→1992年リオ（地球サミット・アジェンダ21・気候変動枠組み条約）→2002年ヨハネスブルグ。', goro:'かけがえのないスウェーデン、美人で072 → リオで平和9ん2開発会議' },
+  { id:'q40', cat:'intl', q:'1992年にリオデジャネイロで開催され、「アジェンダ21」や「気候変動枠組み条約」が採択された会議はどれか。', a:'地球サミット（国連環境開発会議）', o:['国連人間環境会議','地球サミット（国連環境開発会議）','持続可能な開発に関する世界首脳会議','京都会議（COP3）'], exp:'1972年ストックホルム（人間環境会議・UNEP設立）→1992年リオ（地球サミット・アジェンダ21・気候変動枠組み条約）→2002年ヨハネスブルグ。', goro:'かけがえのないスウェーデン、美人で072 → リオでゴミゼロ9ん2開発会議' },
   { id:'q41', cat:'intl', q:'1963年の部分的核実験禁止条約（PTBT）で禁止されていない核実験はどれか。', a:'地下核実験', o:['大気圏内での核実験','宇宙空間での核実験','水中での核実験','地下核実験'], exp:'PTBTは地下核実験を禁止していません。爆発を伴うすべての核実験を禁止したのは1996年のCTBT（未発効）です。' },
   { id:'q42', cat:'intl', q:'1996年の包括的核実験禁止条約（CTBT）に関する記述として正しいものはどれか。', a:'アメリカや中国などが未批准のため未発効である', o:['爆発を伴わない臨界前核実験も禁止している','1995年に無期限延長が決定された','アメリカや中国などが未批准のため未発効である','核保有国を米露英仏中の5か国に限定している'], exp:'CTBTは爆発を伴わない実験は禁止しておらず、米中などの未批准により未発効です。無期限延長・5か国限定はNPT（1968年）です。' },
   { id:'q43', cat:'intl', q:'史上初の中距離核戦力の廃棄条約であり、2019年に失効したのはどれか。', a:'中距離核戦力（INF）全廃条約（1987年）', o:['SALTⅠ（1972年）','中距離核戦力（INF）全廃条約（1987年）','STARTⅠ（1991年）','モスクワ条約（2002年）'], exp:'1987年のINF全廃条約は史上初の中距離核戦力廃棄条約ですが、2019年に失効しました。' },
@@ -421,84 +431,130 @@ const QUIZ_DATA = [
   { id:'q46', cat:'intl', q:'2015年に制定され、限定的な集団的自衛権の行使を容認した法律はどれか。', a:'安全保障関連法', o:['有事関連3法','防衛装備移転三原則','安全保障関連法','国家安全保障戦略'], exp:'2015年に新ガイドライン（地球規模の協力）と安全保障関連法（集団的自衛権行使容認）が成立。2022年には国家安全保障戦略（反撃能力・GDP比2%）が決定されました。' },
   { id:'q47', cat:'intl', q:'1968年のチェコスロバキアにおける民主化運動「プラハの春」を鎮圧したのはどこか。', a:'ワルシャワ条約機構（WTO）軍', o:['NATO軍','ワルシャワ条約機構（WTO）軍','国連軍','コミンフォルム'], exp:'1968年のプラハの春は、ソ連を中心とするワルシャワ条約機構軍によって軍事鎮圧されました。' },
   { id:'q48', cat:'intl', q:'1989年に冷戦の終結が宣言された会談はどれか。', a:'マルタ会談', o:['ヤルタ会談','マルタ会談','ジュネーブ会談','プラザ合意'], exp:'1989年（平成元年・消費税3%導入の年）のマルタ会談で冷戦終結が宣言されました。1945年はヤルタ会談です。' },
-
-  // 英略語・国際経済・思想 (8)
-  { id:'q49', cat:'abbr', q:'1971年にニクソン大統領が金とドルの交換停止を発表した出来事と、同年のスミソニアン協定後の円レートの組み合わせはどれか。', a:'ニクソン・ショック、1ドル＝308円へ切り上げ', o:['プラザ合意、1ドル＝308円へ切り上げ','ニクソン・ショック、1ドル＝308円へ切り上げ','キングストン合意、1ドル＝360円へ固定','ニクソン・ショック、1ドル＝38円へ切り下げ'], exp:'1971年ニクソン・ショック→同年スミソニアン協定で1ドル＝360円から308円へ切り上げ、金1オンス＝35→38ドルへ切り下げ。', goro:'71カイラニクソン' },
-  { id:'q50', cat:'abbr', q:'1995年に発足したWTO（世界貿易機関）が導入し、迅速な意思決定を可能にした方式は何か。', a:'ネガティブ・コンセンサス方式', o:['全会一致方式','ネガティブ・コンセンサス方式','拒否権方式','加重表決方式'], exp:'WTOはGATTの合意事項を原則引き継ぎつつ、紛争処理で「ネガティブ・コンセンサス方式」を導入しました。' },
-  { id:'q51', cat:'abbr', q:'発展途上国がGATTの自由貿易体制への不満を表明し、一般特恵関税や一次産品価格安定を主張した報告は何か。', a:'プレビッシュ報告', o:['ベヴァリッジ報告','プレビッシュ報告','ブラント報告','シュテルン報告'], exp:'プレビッシュ報告は発展途上国の立場から一般特恵関税や一次産品価格安定を主張しました。' },
-  { id:'q52', cat:'abbr', q:'中国経済のあゆみにおいて、2001年のWTO加盟時の指導者と2013年の一帯一路提唱時の指導者の組み合わせはどれか。', a:'江沢民・習近平', o:['鄧小平・江沢民','江沢民・習近平','毛沢東・鄧小平','鄧小平・習近平'], exp:'1978年改革開放（鄧小平）→1993年社会主義市場経済→2001年WTO加盟（江沢民）→2013年一帯一路（習近平）。' },
-  { id:'q53', cat:'abbr', q:'次の国連機関のうち、「国連総会によって設立された機関」に分類されるものはどれか。', a:'UNHCR（国連難民高等弁務官事務所）', o:['ILO（国際労働機関）','UNESCO（国連教育科学文化機関）','WHO（世界保健機関）','UNHCR（国連難民高等弁務官事務所）'], exp:'ILO・UNESCO・WHO・FAOは「専門機関」。UNICEF・UNHCR・UNDP・UNEPは「総会によって設立された機関」です。' },
-  { id:'q54', cat:'abbr', q:'「無知のヴェール」という思考実験を用いて公正な配分を説いた『正義論』の著者は誰か。', a:'ロールズ', o:['ロールズ','フリードマン','セン','ハーバーマス'], exp:'ロールズは『正義論』で無知のヴェールを提唱。新自由主義のフリードマンはロールズを批判しました。センは「潜在能力」、ハーバーマスは「コミュニケーション・対話」。' },
-  { id:'q55', cat:'abbr', q:'「道徳法則による動機重視・目的の王国」を説いた哲学者と、「質的功利主義」を説いた思想家の組み合わせはどれか。', a:'カント・J.S.ミル', o:['ベンサム・カント','カント・J.S.ミル','カント・ベンサム','デカルト・J.S.ミル'], exp:'カント＝動機重視・目的の王国、ベンサム＝量的功利主義（結果重視）、J.S.ミル＝質的功利主義です。' },
-  { id:'q56', cat:'abbr', q:'青年期を「心理的離乳」と呼んだ心理学者と、「マージナルマン（境界人）」と呼んだ心理学者の組み合わせはどれか。', a:'ホリングワース・レヴィン', o:['ルソー・ビューラー','ホリングワース・レヴィン','ビューラー・エリクソン','ホリングワース・エリクソン'], exp:'ルソー＝第2の誕生、ホリングワース＝心理的離乳、ビューラー＝第2反抗期、レヴィン＝マージナルマン、エリクソン＝モラトリアム・アイデンティティ。', goro:'ホリング離乳・レヴィンマン' }
+  { id:'q49', cat:'bop', q:'1971年にニクソン大統領が金とドルの交換停止を発表した出来事と、同年のスミソニアン協定後の円レートの組み合わせはどれか。', a:'ニクソン・ショック、1ドル＝308円へ切り上げ', o:['プラザ合意、1ドル＝308円へ切り上げ','ニクソン・ショック、1ドル＝308円へ切り上げ','キングストン合意、1ドル＝360円へ固定','ニクソン・ショック、1ドル＝38円へ切り下げ'], exp:'1971年ニクソン・ショック→同年スミソニアン協定で1ドル＝360円から308円へ切り上げ、金1オンス＝35→38ドルへ切り下げ。', goro:'71イキイラニクソン' },
+  { id:'q50', cat:'bop', q:'1995年に発足したWTO（世界貿易機関）が導入し、迅速な意思決定を可能にした方式は何か。', a:'ネガティブ・コンセンサス方式', o:['全会一致方式','ネガティブ・コンセンサス方式','拒否権方式','加重表決方式'], exp:'WTOはGATTの合意事項を原則引き継ぎつつ、紛争処理で「ネガティブ・コンセンサス方式」を導入しました。' },
+  { id:'q51', cat:'bop', q:'発展途上国がGATTの自由貿易体制への不満を表明し、一般特恵関税や一次産品価格安定を主張した報告は何か。', a:'プレビッシュ報告', o:['ベヴァリッジ報告','プレビッシュ報告','ブラント報告','シュテルン報告'], exp:'プレビッシュ報告は発展途上国の立場から一般特恵関税や一次産品価格安定を主張しました。' },
+  { id:'q52', cat:'bop', q:'中国経済のあゆみにおいて、2001年のWTO加盟時の指導者と2013年の一帯一路提唱時の指導者の組み合わせはどれか。', a:'江沢民・習近平', o:['鄧小平・江沢民','江沢民・習近平','毛沢東・鄧小平','鄧小平・習近平'], exp:'1978年改革開放（鄧小平）→1993年社会主義市場経済→2001年WTO加盟（江沢民）→2013年一帯一路（習近平）。' },
+  { id:'q53', cat:'intl', q:'次の国連機関のうち、「国連総会によって設立された機関」に分類されるものはどれか。', a:'UNHCR（国連難民高等弁務官事務所）', o:['ILO（国際労働機関）','UNESCO（国連教育科学文化機関）','WHO（世界保健機関）','UNHCR（国連難民高等弁務官事務所）'], exp:'ILO・UNESCO・WHO・FAOは「専門機関」。UNICEF・UNHCR・UNDP・UNEPは「総会によって設立された機関」です。' },
+  { id:'q54', cat:'ethics', q:'「無知のヴェール」という思考実験を用いて公正な配分を説いた『正義論』の著者は誰か。', a:'ロールズ', o:['ロールズ','フリードマン','セン','ハーバーマス'], exp:'ロールズは『正義論』で無知のヴェールを提唱。新自由主義のフリードマンはロールズを批判しました。センは「潜在能力」、ハーバーマスは「コミュニケーション・対話」。' },
+  { id:'q55', cat:'ethics', q:'「道徳法則による動機重視・目的の王国」を説いた哲学者と、「質的功利主義」を説いた思想家の組み合わせはどれか。', a:'カント・J.S.ミル', o:['ベンサム・カント','カント・J.S.ミル','カント・ベンサム','デカルト・J.S.ミル'], exp:'カント＝動機重視・目的の王国、ベンサム＝量的功利主義（結果重視）、J.S.ミル＝質的功利主義です。' },
+  { id:'q56', cat:'ethics', q:'青年期を「心理的離乳」と呼んだ心理学者と、「マージナルマン（境界人）」と呼んだ心理学者の組み合わせはどれか。', a:'ホリングワース・レヴィン', o:['ルソー・ビューラー','ホリングワース・レヴィン','ビューラー・エリクソン','ホリングワース・エリクソン'], exp:'ルソー＝第2の誕生、ホリングワース＝心理的離乳、ビューラー＝第2反抗期、レヴィン＝マージナルマン、エリクソン＝モラトリアム・アイデンティティ。', goro:'ホリング離乳・レヴィンマン' }
 ];
 
-// ○×判定 (36問)
+/* =========================================================
+   3. ○×判定データ（全52問：新規16問 + 既存36問）
+   ========================================================= */
 const OX_DATA = [
+  // ★★★ 新規追加分 16問 (isNew: true) ★★★
+  { id:'nox1', isNew:true, cat:'const', q:'弾劾裁判所は最高裁判所の中に設置され、裁判官の互選によって選ばれた委員が裁判官を罷免する。', a:false, exp:'弾劾裁判所は「国会」に設置され、衆議院・参議院の両院議員から構成されます。' },
+  { id:'nox2', isNew:true, cat:'labor', q:'製造物責任法（PL法）では、製品の欠陥によって被害が生じた場合、事業者に過失がなくても賠償責任を負う無過失責任が定められている。', a:true, exp:'その通りです。欠陥があれば過失の有無を問わず賠償責任を負います。' },
+  { id:'nox3', isNew:true, cat:'labor', q:'訪問販売などで一定期間内に無条件で契約を解除できる「クーリング・オフ」制度は、特定商取引法に定められている。', a:true, exp:'特定商取引法により、訪問販売などの悪質な勧誘・販売に対してクーリング・オフが認められています。' },
+  { id:'nox4', isNew:true, cat:'labor', q:'労働組合の正当な争議行為であれば、刑事上の責任は免除されるが、会社に対する民事上の損害賠償責任は免除されない。', a:false, exp:'正当な争議行為であれば、刑事上だけでなく「民事上」の責任も免除されます。' },
+  { id:'nox5', isNew:true, cat:'labor', q:'パート・アルバイトなどの非正規雇用労働者も、労働組合を結成したり加入したりすることができる。', a:true, exp:'その通りです。雇用形態にかかわらず労働組合を結成・加入できます。' },
+  { id:'nox6', isNew:true, cat:'labor', q:'日本の労働組合は企業別労働組合が主流であるが、組織率は低下傾向にあり20%未満となっている。', a:true, exp:'終身雇用制の変化や非正規雇用の増加に伴い、労働組合の組織率は低下傾向で20%未満です。' },
+  { id:'nox7', isNew:true, cat:'const', q:'抑留または拘禁された後、無罪の裁判を受けたときに国へ補償を求める権利は「国家賠償請求権」である。', a:false, exp:'無罪判決後の補償は「刑事補償請求権」（憲法40条）。公務員の不法行為に対する賠償が「国家賠償請求権」（憲法17条）です。' },
+  { id:'nox8', isNew:true, cat:'const', q:'候補者男女均等法には、男女の候補者数を均等にしない政党に対する厳しい罰則規定が設けられている。', a:false, exp:'候補者男女均等法には罰則規定はありません。' },
+  { id:'nox9', isNew:true, cat:'const', q:'憲法第50条により、国会の会期前に逮捕された議員は、その議院の要求があれば会期中は釈放しなければならない。', a:true, exp:'その通りです（国会議員の不逮捕特権）。' },
+  { id:'nox10', isNew:true, cat:'const', q:'衆議院議員総選挙において各都道府県の議席数を人口比率により反映させる配分方式を「アダムズ方式」という。', a:true, exp:'その通りです。一票の格差是正のために導入されました。' },
+  { id:'nox11', isNew:true, cat:'const', q:'参議院議員通常選挙の「特定枠」は、選挙区選挙において特定の政党に議席を優先配分する仕組みである。', a:false, exp:'特定枠は選挙区ではなく「比例代表」において、政党が指定した候補者を優先的に当選させる仕組みです。' },
+  { id:'nox12', isNew:true, cat:'const', q:'参議院議員通常選挙の合区は、「鳥取県・島根県」と「徳島県・高知県」の2つである。', a:true, exp:'その通りです。人口減少に伴う一票の格差是正のため設けられました。' },
+  { id:'nox13', isNew:true, cat:'bop', q:'国際収支表では複式計上がとられるため、必ず「①経常収支＋②資本移転等収支＋③金融収支＋④誤差脱漏＝0」となる。', a:false, exp:'③金融収支は引き算です！正しくは「①＋②−③＋④＝0」です。' },
+  { id:'nox14', isNew:true, cat:'bop', q:'道路建設など資本形成になる無償資金協力は、国際収支の「第二次所得収支」に計上される。', a:false, exp:'資本形成になる無償資金協力は「資本移転等収支」です。資本形成にならない無償資金協力や国際機関拠出金が「第二次所得収支」です。' },
+  { id:'nox15', isNew:true, cat:'bop', q:'経常収支が黒字であれば対外純資産は増加し、対外純資産がプラスの国を「債権国」という。', a:true, exp:'その通りです。逆に経常収支が赤字だと対外純資産は減少し、マイナスの国を「債務国」といいます。' },
+  { id:'nox16', isNew:true, cat:'bop', q:'近年の日本は、貿易・サービス収支が赤字であるものの第一次所得収支の黒字がそれを上回っており、「成熟した債権国」にあたる。', a:true, exp:'2024年も貿易・サービス収支は−6.4兆円ですが、第一次所得収支が＋40.4兆円と大幅に上回る「成熟した債権国」です。' },
+
+  // ■ 既存36問
   { id:'ox1', cat:'const', q:'日本国憲法の基本原理（国民主権・基本的人権の尊重・平和主義）は、国民投票で過半数の賛成があれば改正できる。', a:false, exp:'基本原理は憲法改正の限界とされ、改正できません。' },
   { id:'ox2', cat:'const', q:'ヘイトスピーチ解消法には、悪質な差別的言動に対する罰則（懲役や罰金）が定められている。', a:false, exp:'ヘイトスピーチ解消法には罰則規定はありません。' },
-  { id:'ox3', cat:'const', q:'労働基準法には「男女同一賃金の原則」が定められている。', a:true, exp:'労働基準法第4条に男女同一賃金の原則が規定されています。' },
+  { id:'ox3', cat:'labor', q:'労働基準法には「男女同一賃金の原則」が定められている。', a:true, exp:'労働基準法第4条に男女同一賃金の原則が規定されています。' },
   { id:'ox4', cat:'const', q:'国際人権規約には法的拘束力があり、A規約が自由権、B規約が社会権を定めている。', a:false, exp:'逆です！A規約＝社会権、B規約＝自由権です。' },
   { id:'ox5', cat:'const', q:'1997年のアイヌ文化振興法では、アイヌ民族を「先住民族」と明記し差別を禁止した。', a:false, exp:'先住民族と明記・差別禁止したのは2019年の「アイヌ施策推進法」です。1997年は文化振興のみで先住権なし。', goro:'保護 → 文化 → 誇り' },
   { id:'ox6', cat:'const', q:'津地鎮祭訴訟では、最高裁は地鎮祭への公金支出を政教分離原則違反として違憲と判断した。', a:false, exp:'津地鎮祭訴訟は「世俗的な行事」として合憲。違憲とされたのは「愛媛玉ぐし料訴訟」です。' },
   { id:'ox7', cat:'const', q:'尊属殺人重罰規定訴訟では、最高裁が憲法14条の法の下の平等に反するとして違憲判決を下し、のちに国会で条文が廃止された。', a:true, exp:'その通りです。最高裁初の法令違憲判決です。' },
   { id:'ox8', cat:'const', q:'非嫡出子の法定相続分を嫡出子の半分とする民法の規定について、最高裁は憲法14条違反の違憲判決を下した。', a:true, exp:'2013年に最高裁が違憲と判断しました。' },
   { id:'ox9', cat:'const', q:'大阪空港公害訴訟の最高裁判決では、環境権を根拠に夜間飛行の差し止めが認められた。', a:false, exp:'高裁は人格権に基づき差し止めを認めましたが、最高裁は環境権にも人格権にも触れず、差し止めを認めず過去の損害賠償のみ認めました。' },
-  { id:'ox10', cat:'pol', q:'衆議院が法律案を再可決するには、衆議院の「総議員」の3分の2以上の賛成が必要である。', a:false, exp:'「出席議員」の3分の2以上です。「総議員」が必要なのは定足数・憲法改正発議・臨時会召集要求の3つだけ！', goro:'再除の資格は秘密の4つ（出席2/3）' },
-  { id:'ox11', cat:'pol', q:'臨時会の召集を要求するには、いずれかの議院の「総議員」の4分の1以上の要求が必要である。', a:true, exp:'総議員が要件となる3つ（定足数1/3、憲法改正発議2/3、臨時会召集1/4）の一つです。' },
-  { id:'ox12', cat:'pol', q:'インターネット選挙運動において、一般の有権者は電子メールを使って特定の候補者への投票を呼びかけることができる。', a:false, exp:'電子メールは政党・候補者のみ○で、有権者は×です。' },
-  { id:'ox13', cat:'pol', q:'選挙運動における「戸別訪問」は、候補者本人であれば認められている。', a:false, exp:'戸別訪問は誰であっても禁止（×）です。' },
-  { id:'ox14', cat:'pol', q:'地方債の発行は、2006年から国の許可制ではなく、国との事前協議制へ移行した。', a:true, exp:'その通りです。2006年に事前協議制になりました。' },
-  { id:'ox15', cat:'econ', q:'老齢・障害・遺族年金は、保険料の支払いが困難な場合でも「免除申請」をすれば受給資格期間に算入され受給できる。', a:true, exp:'未納のまま放置せず、免除申請を行うことで受給可能になります。' },
+  { id:'ox10', cat:'const', q:'衆議院が法律案を再可決するには、衆議院の「総議員」の3分の2以上の賛成が必要である。', a:false, exp:'「出席議員」の3分の2以上です。「総議員」が必要なのは定足数・憲法改正発議・臨時会召集要求の3つだけ！', goro:'再除の資格は秘密の4つ（出席2/3）' },
+  { id:'ox11', cat:'const', q:'臨時会の召集を要求するには、いずれかの議院の「総議員」の4分の1以上の要求が必要である。', a:true, exp:'総議員が要件となる3つ（定足数1/3、憲法改正発議2/3、臨時会召集1/4）の一つです。' },
+  { id:'ox12', cat:'const', q:'インターネット選挙運動において、一般の有権者は電子メールを使って特定の候補者への投票を呼びかけることができる。', a:false, exp:'電子メールは政党・候補者のみ○で、有権者は×です。' },
+  { id:'ox13', cat:'const', q:'選挙運動における「戸別訪問」は、候補者本人であれば認められている。', a:false, exp:'戸別訪問は誰であっても禁止（×）です。' },
+  { id:'ox14', cat:'const', q:'地方債の発行は、2006年から国の許可制ではなく、国との事前協議制へ移行した。', a:true, exp:'その通りです。2006年に事前協議制になりました。' },
+  { id:'ox15', cat:'labor', q:'老齢・障害・遺族年金は、保険料の支払いが困難な場合でも「免除申請」をすれば受給資格期間に算入され受給できる。', a:true, exp:'未納のまま放置せず、免除申請を行うことで受給可能になります。' },
   { id:'ox16', cat:'econ', q:'中央銀行が金利を引き上げると、企業や個人がお金を借りにくくなり、インフレを抑制する効果がある。', a:true, exp:'金利上昇→借りる側が不利→借りない・預金する→マネーストック減少→インフレ抑制。' },
   { id:'ox17', cat:'econ', q:'為替市場で「ドル売り・円買い」が行われると、市場にドルが増えて円の需要が高まるため、ドル安・円高になる。', a:true, exp:'その通りです。円買い＝円高です。' },
   { id:'ox18', cat:'econ', q:'株式会社は2005年の会社法により最低資本金の下限額が撤廃され、1円から設立できるようになった。', a:true, exp:'最低資本金撤廃により1円から設立可能になりました。' },
   { id:'ox19', cat:'econ', q:'合資会社の有限責任社員には、無限責任社員と同様に会社の経営権が認められている。', a:false, exp:'合資会社の有限責任社員には経営権は認められていません。' },
   { id:'ox20', cat:'econ', q:'企業の資金調達において、社債の発行は「間接金融」に分類される。', a:false, exp:'社債は証券市場を通じて直接調達する「直接金融 × 他人資本」です。' },
-  { id:'ox21', cat:'econ', q:'消費者団体訴訟制度では、内閣総理大臣が認定した消費者団体が、消費者に代わって不当事業者に差し止めや被害回復を求めることができる。', a:true, exp:'その通りです。内閣総理大臣の認定がポイントです。' },
+  { id:'ox21', cat:'labor', q:'消費者団体訴訟制度では、内閣総理大臣が認定した消費者団体が、消費者に代わって不当事業者に差し止めや被害回復を求めることができる。', a:true, exp:'その通りです。内閣総理大臣の認定がポイントです。' },
   { id:'ox22', cat:'econ', q:'財政の機能のうち、累進課税制度による格差是正は「資源配分機能」にあたる。', a:false, exp:'格差是正は「所得再分配機能」です。公共財の供給（市場の失敗の是正）が「資源配分機能」です。' },
   { id:'ox23', cat:'econ', q:'GNP（国民総生産）とGNI（国民総所得）は、付加価値の合計か所得の面かの違いであり、数値は名目上等しくなる。', a:true, exp:'GNP＝GNIです。またGNP＝GDP＋海外からの純所得です。' },
   { id:'ox24', cat:'econ', q:'GDPデフレーターが100より大きいとき、経済はデフレ状態にあることを示している。', a:false, exp:'100より大きい＝インフレ、100より小さい＝デフレです。' },
-  { id:'ox25', cat:'econ', q:'1985年のプラザ合意はG5（先進5か国）によって合意され、その後の日本のバブル経済のきっかけとなった。', a:true, exp:'ドル高是正のために協調し、急速な円高→金融緩和→バブルへとつながりました。', goro:'行くや5人でプラザ合意（1985・G5）' },
+  { id:'ox25', cat:'bop', q:'1985年のプラザ合意はG5（先進5か国）によって合意され、その後の日本のバブル経済のきっかけとなった。', a:true, exp:'ドル高是正のために協調し、急速な円高→金融緩和→バブルへとつながりました。', goro:'行くや5人でプラザ合意（1985・G5）' },
   { id:'ox26', cat:'intl', q:'国連安全保障理事会の「決定」には法的拘束力がある。', a:true, exp:'安保理の決定には法的拘束力があります。' },
   { id:'ox27', cat:'intl', q:'国連総会において、新加盟国の承認や予算などの「重要事項」は出席国の過半数で議決される。', a:false, exp:'重要事項は「出席の3分の2以上」です。一般事項が出席の過半数です。' },
   { id:'ox28', cat:'intl', q:'核拡散防止条約（NPT）では、非核保有国にIAEA（国際原子力機関）の核査察受け入れ義務が課されている。', a:true, exp:'1968年NPT、1995年に無期限延長決定。核保有国は米露英仏中の5か国に限定。' },
   { id:'ox29', cat:'intl', q:'2017年に採択された核兵器禁止条約は、日本も批准している。', a:false, exp:'日本および核保有国は未批准です。' },
   { id:'ox30', cat:'intl', q:'1950年に朝鮮戦争をきっかけに警察予備隊が設置され、1952年に保安隊、1954年に自衛隊となった。', a:true, exp:'警察予備隊(50)→保安隊(52)→自衛隊(54)の流れを正確に押さえましょう。' },
   { id:'ox31', cat:'intl', q:'2022年の国家安全保障戦略では、敵基地攻撃能力（反撃能力）の保持と、2027年度に防衛費をGDP比2%にすることが決定された。', a:true, exp:'その通りです。直近の超重要ポイントです。' },
-  { id:'ox32', cat:'abbr', q:'GATTの交渉において合意された事項は、原則としてWTOにそのまま引き継がれている。', a:true, exp:'1995年発足のWTOはGATTの原則を引き継ぎつつ、ネガティブ・コンセンサス方式などを導入しました。' },
-  { id:'ox33', cat:'abbr', q:'TPP（環太平洋パートナーシップ協定）は、アメリカが途中離脱した一方で、イギリスが加入した。', a:true, exp:'アメリカ離脱後、CPTPP（TPP11）となり、さらにイギリスが加入しました。' },
-  { id:'ox34', cat:'abbr', q:'日本のODA（政府開発援助）の贈与比率は、他の先進国と比べて極めて低く30%台にとどまっている。', a:false, exp:'日本のODA贈与比率は高くて70%台です。ODA額の順位は米・独・英・日・仏。' },
-  { id:'ox35', cat:'abbr', q:'EUは2004年にポーランドなど中東欧諸国が加盟する東方拡大を行った。', a:true, exp:'2004年の東方拡大（ポーランドなど）は頻出です。' },
-  { id:'ox36', cat:'abbr', q:'アリストテレスは正義を全体的正義と部分的正義に大別し、部分的正義をさらに配分的正義と是正的正義に分類した。', a:true, exp:'働きに応じて地位や報酬を配分するのが「配分的正義」、各人の利害や損失を調整するのが「是正的正義」です。' }
+  { id:'ox32', cat:'bop', q:'GATTの交渉において合意された事項は、原則としてWTOにそのまま引き継がれている。', a:true, exp:'1995年発足のWTOはGATTの原則を引き継ぎつつ、ネガティブ・コンセンサス方式などを導入しました。' },
+  { id:'ox33', cat:'bop', q:'TPP（環太平洋パートナーシップ協定）は、アメリカが途中離脱した一方で、イギリスが加入した。', a:true, exp:'アメリカ離脱後、CPTPP（TPP11）となり、さらにイギリスが加入しました。' },
+  { id:'ox34', cat:'bop', q:'日本のODA（政府開発援助）の贈与比率は、他の先進国と比べて極めて低く30%台にとどまっている。', a:false, exp:'日本のODA贈与比率は高くて70%台です。ODA額の順位は米・独・英・日・仏。' },
+  { id:'ox35', cat:'bop', q:'EUは2004年にポーランドなど中東欧諸国が加盟する東方拡大を行った。', a:true, exp:'2004年の東方拡大（ポーランドなど）は頻出です。' },
+  { id:'ox36', cat:'ethics', q:'アリストテレスは正義を全体的正義と部分的正義に大別し、部分的正義をさらに配分的正義と是正的正義に分類した。', a:true, exp:'働きに応じて地位や報酬を配分するのが「配分的正義」、各人の利害や損失を調整するのが「是正的正義」です。' }
 ];
 
-// 赤シート暗記カード (60枚)
+/* =========================================================
+   4. 赤シート暗記カード（全82枚：新規22枚 + 既存60枚）
+   ========================================================= */
 const RED_DATA = [
+  // ★★★ 新規追加分 22枚 (isNew: true) ★★★
+  { id:'nr1', isNew:true, cat:'const', text:'{{弾劾裁判所}}は{{国会}}に設置され、衆議院・参議院の両院議員からなり、{{裁判官}}を罷免する。' },
+  { id:'nr2', isNew:true, cat:'labor', text:'{{消費者基本法}}は消費者の権利・自立支援を定め、{{消費者団体訴訟制度}}の導入など消費者政策の柱となる。' },
+  { id:'nr3', isNew:true, cat:'labor', text:'{{PL法（製造物責任法）}}は製品の{{欠陥}}による被害について、事業者の過失を問わない{{無過失責任}}を定める。' },
+  { id:'nr4', isNew:true, cat:'labor', text:'{{特定商取引法}}は訪問販売などの悪質な勧誘・販売を規制し、一定期間内なら無条件で解約できる{{クーリング・オフ}}制度を定める。' },
+  { id:'nr5', isNew:true, cat:'labor', text:'労働組合の正当な争議行為であれば、{{刑事上}}および{{民事上}}の責任が免除される。' },
+  { id:'nr6', isNew:true, cat:'labor', text:'労働組合の組織形態：日本は{{企業別労働組合}}、アメリカは企業横断的な{{産業別労働組合}}。' },
+  { id:'nr7', isNew:true, cat:'labor', text:'パート・アルバイトなどの{{非正規雇用労働者}}も労働組合を結成・加入できる。' },
+  { id:'nr8', isNew:true, cat:'labor', text:'日本型雇用慣行の変化：①終身雇用制→{{非正規雇用}}の増加へ、②年功序列型賃金→バブル崩壊後は{{成果主義}}へ、③企業別労働組合→組織率は低下傾向で{{20%未満}}。' },
+  { id:'nr9', isNew:true, cat:'const', text:'{{刑事補償請求権}}（憲法40条）：抑留や拘禁された後、{{無罪判決}}を受けたら国に補償を求める権利。' },
+  { id:'nr10', isNew:true, cat:'const', text:'{{国家賠償請求権}}（憲法17条）：{{公務員の不法行為}}に対して国・公共団体に損害賠償を請求する権利。' },
+  { id:'nr11', isNew:true, cat:'const', text:'{{候補者男女均等法}}は男女の候補者数をできる限り均等にすることを促す法律で、{{罰則規定はない}}。' },
+  { id:'nr12', isNew:true, cat:'const', text:'憲法第50条（不逮捕特権）：国会の{{会期前}}に逮捕された議員は、衆・参の所属議院の要求があれば、{{会期中}}は釈放しなければならない。' },
+  { id:'nr13', isNew:true, cat:'const', text:'{{アダムズ方式}}：{{衆議院議員総選挙}}において各都道府県の議席数を{{人口比率}}により反映させる配分方式。' },
+  { id:'nr14', isNew:true, cat:'const', text:'{{特定枠}}：{{参議院議員通常選挙}}の{{比例代表}}で、政党が指定した候補者を優先的に当選させる仕組み。' },
+  { id:'nr15', isNew:true, cat:'const', text:'{{合区}}：参議院選挙区で{{鳥取県・島根県}}と{{徳島県・高知県}}がそれぞれ一つの選挙区となっている。' },
+  { id:'nr16', isNew:true, cat:'bop', text:'国際収支の複式計上の関係式：必ず「①経常収支 ＋ ②資本移転等収支 {{− ③金融収支}} ＋ ④誤差脱漏 ＝ {{0}}」となる。' },
+  { id:'nr17', isNew:true, cat:'bop', text:'経常収支＝{{貿易・サービス収支}}＋{{第一次所得収支}}（利子・配当など投資収益が大部分）＋{{第二次所得収支}}（資本形成にならない無償資金協力・国際機関拠出金・労働者送金）。' },
+  { id:'nr18', isNew:true, cat:'bop', text:'道路建設など資本形成になる無償資金協力は{{資本移転等収支}}。{{金融収支}}＝対外資産の増加−対外負債の増加（海外への投資−投資受け入れ）。' },
+  { id:'nr19', isNew:true, cat:'bop', text:'経常収支が黒字なら{{対外純資産}}が増加。対外純資産がプラスの国を{{債権国}}、マイナスの国を{{債務国}}という。' },
+  { id:'nr20', isNew:true, cat:'bop', text:'貿易・サービス収支と第一次所得収支が両方黒字＝{{未成熟な債権国}}（例：{{ドイツ}}）。貿易・サービスが赤字だが第一次所得の黒字が上回る＝{{成熟した債権国}}（例：{{日本}}）。' },
+  { id:'nr21', isNew:true, cat:'bop', text:'2023年{{アメリカ}}：貿易・サービス収支が巨額赤字、金融収支も大幅マイナス（海外から{{国債・株}}を買ってもらう巨額の投資受け入れ）。' },
+  { id:'nr22', isNew:true, cat:'bop', text:'2023年{{中国}}：貿易・サービス収支が大幅黒字、第一次所得収支は{{赤字}}、金融収支は{{プラス}}（海外に工場建設など）。' },
+
+  // ■ 既存60枚
   { id:'r1', cat:'const', text:'憲法尊重擁護義務は、権力濫用防止（近代立憲主義）のため{{公務員}}が負っている。' },
   { id:'r2', cat:'const', text:'日本国憲法の{{基本原理}}（国民主権・基本的人権の尊重・平和主義）は改正できない。' },
   { id:'r3', cat:'const', text:'{{内心}}の自由は内心にとどまる限り制約されないが、{{表現}}の自由は公共の福祉から制約される場合がある。' },
   { id:'r4', cat:'const', text:'ヘイトスピーチ解消法には{{罰則なし}}。' },
   { id:'r5', cat:'const', text:'機会の平等（1人1票・消費税）を{{形式的平等}}、結果の平等（累進課税・生活保護）を{{実質的平等}}という。' },
-  { id:'r6', cat:'const', text:'成年（18歳）になる意味：①一人で有効な{{契約}}ができる、②{{親権}}に服することがなくなる。' },
+  { id:'r6', cat:'labor', text:'成年（18歳）になる意味：①一人で有効な{{契約}}ができる、②{{親権}}に服することがなくなる。' },
   { id:'r7', cat:'const', text:'国際人権規約は{{法的拘束力}}あり。A規約＝{{社会権}}、B規約＝{{自由権}}。' },
-  { id:'r8', cat:'const', text:'労働基準法には{{男女同一賃金}}の原則がある。' },
-  { id:'r9', cat:'const', text:'臓器移植法改正後、本人意思不明でも{{家族の書面承諾}}で提供可となり、{{15歳未満}}の子どもからの提供も可能になった。' },
+  { id:'r8', cat:'labor', text:'労働基準法には{{男女同一賃金}}の原則がある。' },
+  { id:'r9', cat:'labor', text:'臓器移植法改正後、本人意思不明でも{{家族の書面承諾}}で提供可となり、{{15歳未満}}の子どもからの提供も可能になった。' },
   { id:'r10', cat:'const', text:'アイヌ政策：1899年{{北海道旧土人保護法}}→1997年{{アイヌ文化振興法}}→2019年{{アイヌ施策推進法}}（先住民族明記）。', goro:'保護→文化→誇り' },
   { id:'r11', cat:'const', text:'最高裁違憲判決（自由権）：靖国神社への公金支出の{{愛媛玉ぐし料訴訟}}と、職業選択の自由の{{薬事法距離制限訴訟}}。' },
   { id:'r12', cat:'const', text:'最高裁違憲判決（その他）：{{尊属殺人重罰規定}}・{{非嫡出子の法定相続分}}（14条）、{{女性の再婚禁止期間}}（100日超）、{{在外邦人の国民審査}}（15条）。' },
-  { id:'r13', cat:'pol', text:'衆議院の優越：法律案{{60日}}（出席2/3で再可決）、予算・条約{{30日}}、総理指名{{10日}}。', goro:'ほうろく、よじょうみそ、そうとう' },
-  { id:'r14', cat:'pol', text:'「総議員」が要件の3つ：①{{定足数}}（1/3）、②{{憲法改正の発議}}（2/3）、③{{臨時会の召集要求}}（1/4）。' },
-  { id:'r15', cat:'pol', text:'「出席議員の2/3以上」が必要な4つ：①{{再可決}}（衆）、②{{除名}}、③{{資格争訟}}、④{{秘密会}}。', goro:'再除の資格は秘密の4つ' },
-  { id:'r16', cat:'pol', text:'公聴会は{{総予算}}および{{重要な歳入法案}}については開催義務あり。それ以外は任意。' },
-  { id:'r17', cat:'pol', text:'ネット選挙：{{電子メール}}は政党/候補者○・有権者×。{{ネット広告}}は政党の有料広告のみ○・有権者×。' },
-  { id:'r18', cat:'pol', text:'選挙運動における{{戸別訪問}}は禁止（×）。' },
-  { id:'r19', cat:'pol', text:'衆議院選挙無効判決は1942年の{{鹿児島2区}}のみ（原則なし）。' },
-  { id:'r20', cat:'pol', text:'知的財産高等裁判所は{{東京高裁}}の特別支部。' },
-  { id:'r21', cat:'pol', text:'地方債は2006年に国との許可制から{{国との事前協議制}}へ移行した。' },
-  { id:'r22', cat:'pol', text:'砂川事件・長沼ナイキ訴訟・百里基地事件では、高度に政治的な問題について司法審査を回避する{{統治行為論}}が用いられた。' },
-  { id:'r23', cat:'econ', text:'現役世代の減少や平均寿命の伸びを勘案して年金給付水準を自動抑制する仕組みを{{マクロ経済スライド}}という。' },
-  { id:'r24', cat:'econ', text:'老齢・障害・遺族年金は支払いが困難な場合、{{免除申請}}で受給可能になる。' },
+  { id:'r13', cat:'const', text:'衆議院の優越：法律案{{60日}}（出席2/3で再可決）、予算・条約{{30日}}、総理指名{{10日}}。', goro:'ほうろく、よじょうみそ、そうとう' },
+  { id:'r14', cat:'const', text:'「総議員」が要件の3つ：①{{定足数}}（1/3）、②{{憲法改正の発議}}（2/3）、③{{臨時会の召集要求}}（1/4）。' },
+  { id:'r15', cat:'const', text:'「出席議員の2/3以上」が必要な4つ：①{{再可決}}（衆）、②{{除名}}、③{{資格争訟}}、④{{秘密会}}。', goro:'再除の資格は秘密の4つ' },
+  { id:'r16', cat:'const', text:'公聴会は{{総予算}}および{{重要な歳入法案}}については開催義務あり。それ以外は任意。' },
+  { id:'r17', cat:'const', text:'ネット選挙：{{電子メール}}は政党/候補者○・有権者×。{{ネット広告}}は政党の有料広告のみ○・有権者×。' },
+  { id:'r18', cat:'const', text:'選挙運動における{{戸別訪問}}は禁止（×）。' },
+  { id:'r19', cat:'const', text:'衆議院選挙無効判決は1942年の{{鹿児島2区}}のみ（原則なし）。' },
+  { id:'r20', cat:'const', text:'知的財産高等裁判所は{{東京高裁}}の特別支部。' },
+  { id:'r21', cat:'const', text:'地方債は2006年に国との許可制から{{国との事前協議制}}へ移行した。' },
+  { id:'r22', cat:'const', text:'砂川事件・長沼ナイキ訴訟・百里基地事件では、高度に政治的な問題について司法審査を回避する{{統治行為論}}が用いられた。' },
+  { id:'r23', cat:'labor', text:'現役世代の減少や平均寿命の伸びを勘案して年金給付水準を自動抑制する仕組みを{{マクロ経済スライド}}という。' },
+  { id:'r24', cat:'labor', text:'老齢・障害・遺族年金は支払いが困難な場合、{{免除申請}}で受給可能になる。' },
   { id:'r25', cat:'econ', text:'株式・公社債市場は{{長期金融市場}}、金融機関が短期間の過不足を調整するコール市場は{{短期金融市場}}。' },
   { id:'r26', cat:'econ', text:'貸し出しのみ行う金融機関（消費者金融やクレカ）を{{ノンバンク}}という。' },
   { id:'r27', cat:'econ', text:'銀行破綻時に預金の元本{{1,000万円}}とその{{利息}}を保証する制度を{{ペイオフ}}という。' },
@@ -509,13 +565,13 @@ const RED_DATA = [
   { id:'r32', cat:'econ', text:'2005年{{会社法}}で有限会社廃止→合名・合資・{{合同}}・株式会社の4種類へ。' },
   { id:'r33', cat:'econ', text:'同業種の企業集中：価格等を約束する{{カルテル}}、合併する{{トラスト}}。異業種：財閥の{{コンツェルン}}、多角化（合法）の{{コングロマリット}}。', goro:'カート、コン・コン' },
   { id:'r34', cat:'econ', text:'経営実態の情報開示は{{ディスクロージャー}}、経営者の監視＋外部助言は{{コーポレートガバナンス}}。' },
-  { id:'r35', cat:'econ', text:'{{内閣総理大臣}}が認定した消費者団体が不当事業者に差し止め等を求めるのを{{消費者団体訴訟制度}}という。' },
+  { id:'r35', cat:'labor', text:'{{内閣総理大臣}}が認定した消費者団体が不当事業者に差し止め等を求めるのを{{消費者団体訴訟制度}}という。' },
   { id:'r36', cat:'econ', text:'国富（ストック）＝{{国内非金融資産}}＋{{対外純資産}}。' },
   { id:'r37', cat:'econ', text:'GDPデフレーター＝({{名目GDP}}÷{{実質GDP}})×100。100未満＝{{デフレ}}、100超＝{{インフレ}}。' },
   { id:'r38', cat:'econ', text:'1973年{{第一次石油危機}}（物価20%超上昇）→1974年戦後初の{{マイナス成長}}→1985年{{プラザ合意}}→1989年{{消費税3%}}。', goro:'いくなよ(74)・行くや5人でプラザ合意(85)' },
   { id:'r39', cat:'intl', text:'安保理：手続き事項は{{9理事国}}の賛成。実質事項は{{すべての常任理事国}}を含む9理事国の賛成（拒否権）。決定には{{法的拘束力}}あり。' },
   { id:'r40', cat:'intl', text:'2022年、常任理事国が拒否権を行使した際、総会で{{説明}}を求める決議が採択された。' },
-  { id:'r41', cat:'intl', text:'国際環境会議：1972年{{ストックホルム}}（UNEP設立）→1992年{{リオデジャネイロ}}（アジェンダ21・気候変動枠組み条約）→2002年{{ヨハネスブルグ}}。', goro:'かけがえのないスウェーデン、美人で072→リオで平和9ん2開発会議' },
+  { id:'r41', cat:'intl', text:'国際環境会議：1972年{{ストックホルム}}（UNEP設立）→1992年{{リオデジャネイロ}}（アジェンダ21・気候変動枠組み条約）→2002年{{ヨハネスブルグ}}。', goro:'かけがえのないスウェーデン、美人で072→リオでゴミゼロ9ん2開発会議' },
   { id:'r42', cat:'intl', text:'核軍縮：1963年{{PTBT}}（地下核実験は禁止せず）、1968年{{NPT}}（5か国限定・95年無期限延長）、1996年{{CTBT}}（米中未批准で未発効）。' },
   { id:'r43', cat:'intl', text:'米ソ軍縮：1972年{{SALTⅠ}}→1987年{{INF全廃条約}}（2019年失効）→1991年{{STARTⅠ}}→2002年{{モスクワ条約}}→2010年{{新START}}。' },
   { id:'r44', cat:'intl', text:'その他軍縮：1972年生物兵器、1993年化学兵器、1997年{{対人地雷}}、2008年{{クラスター爆弾}}、2017年{{核兵器禁止条約}}（日本未批准）。' },
@@ -524,20 +580,22 @@ const RED_DATA = [
   { id:'r47', cat:'intl', text:'2009年{{海賊対処法}}（ソマリア沖）、2014年{{防衛装備移転三原則}}、2015年{{安全保障関連法}}（集団的自衛権）、2022年{{国家安全保障戦略}}（反撃能力・GDP比2%）。' },
   { id:'r48', cat:'intl', text:'冷戦初期：1947年西側{{トルーマン・ドクトリン}}＆マーシャル・プラン／東側{{コミンフォルム}}。1949年西側{{NATO}}／東側{{COMECON}}。1955年{{ワルシャワ条約機構}}。' },
   { id:'r49', cat:'intl', text:'1962年{{キューバ危機}}（デタントへ）→1968年{{プラハの春}}（WTO軍鎮圧）→1979年{{ソ連アフガン侵攻}}→1989年{{マルタ会談}}→1991年{{ソ連崩壊}}。' },
-  { id:'r50', cat:'abbr', text:'1944年{{ブレトン・ウッズ協定}}（IMF・IBRD設立、金1オンス＝{{35ドル}}の固定相場制）。' },
-  { id:'r51', cat:'abbr', text:'1971年{{ニクソン・ショック}}（金・ドル交換停止）→同年{{スミソニアン協定}}（1ドル＝{{308円}}へ切り上げ）→1973年{{変動為替相場制}}→1976年{{キングストン合意}}。', goro:'71カイラニクソン' },
-  { id:'r52', cat:'abbr', text:'1980年代レーガン政権のアメリカで増大した財政赤字と経常収支赤字を{{双子の赤字}}という。' },
-  { id:'r53', cat:'abbr', text:'GATTラウンド：{{ケネディ}}（64〜67）→{{東京}}（73〜79）→{{ウルグアイ}}（86〜94・ミニマムアクセス）→WTO発足（95）→{{ドーハ}}（2001〜）。' },
-  { id:'r54', cat:'abbr', text:'発展途上国がGATTへの不満から一般特恵関税や一次産品価格安定を主張したのを{{プレビッシュ報告}}という。' },
-  { id:'r55', cat:'abbr', text:'中国経済：1978年{{改革開放政策}}（鄧小平）→1993年{{社会主義市場経済}}→2001年{{WTO加盟}}（江沢民）→2013年{{一帯一路}}（習近平）。' },
-  { id:'r56', cat:'abbr', text:'国連専門機関：{{ILO}}・{{UNESCO}}・{{WHO}}・{{FAO}}。総会設立機関：{{UNICEF}}・{{UNHCR}}・{{UNDP}}・{{UNEP}}。' },
-  { id:'r57', cat:'abbr', text:'{{TPP}}はアメリカが途中離脱・{{イギリス}}が加入。{{RCEP}}はASEAN＋日中韓を含む{{15か国}}。' },
-  { id:'r58', cat:'abbr', text:'哲学者：ソクラテス（{{無知の知}}）、プラトン（{{イデア論}}）、ベーコン（{{帰納法}}）、デカルト（{{演繹法}}）、サルトル（{{アンガージュマン}}）。' },
-  { id:'r59', cat:'abbr', text:'現代思想：ハーバーマス（{{コミュニケーション・対話}}）、セン（{{潜在能力}}）、ロールズ（{{正義論・無知のヴェール}}）、フリードマン（{{新自由主義}}）。' },
-  { id:'r60', cat:'abbr', text:'青年期：ルソー（{{第2の誕生}}）、ホリングワース（{{心理的離乳}}）、ビューラー（{{第2反抗期}}）、レヴィン（{{マージナルマン}}）、エリクソン（{{モラトリアム}}）。', goro:'ルソー誕生・ホリング離乳・ビューラー反抗・レヴィンマン・エリクリアム' }
+  { id:'r50', cat:'bop', text:'1944年{{ブレトン・ウッズ協定}}（IMF・IBRD設立、金1オンス＝{{35ドル}}の固定相場制）。' },
+  { id:'r51', cat:'bop', text:'1971年{{ニクソン・ショック}}（金・ドル交換停止）→同年{{スミソニアン協定}}（1ドル＝{{308円}}へ切り上げ）→1973年{{変動為替相場制}}→1976年{{キングストン合意}}。', goro:'71イキイラニクソン' },
+  { id:'r52', cat:'bop', text:'1980年代レーガン政権のアメリカで増大した財政赤字と経常収支赤字を{{双子の赤字}}という。' },
+  { id:'r53', cat:'bop', text:'GATTラウンド：{{ケネディ}}（64〜67）→{{東京}}（73〜79）→{{ウルグアイ}}（86〜94・ミニマムアクセス）→WTO発足（95）→{{ドーハ}}（2001〜）。' },
+  { id:'r54', cat:'bop', text:'発展途上国がGATTへの不満から一般特恵関税や一次産品価格安定を主張したのを{{プレビッシュ報告}}という。' },
+  { id:'r55', cat:'bop', text:'中国経済：1978年{{改革開放政策}}（鄧小平）→1993年{{社会主義市場経済}}→2001年{{WTO加盟}}（江沢民）→2013年{{一帯一路}}（習近平）。' },
+  { id:'r56', cat:'intl', text:'国連専門機関：{{ILO}}・{{UNESCO}}・{{WHO}}・{{FAO}}。総会設立機関：{{UNICEF}}・{{UNHCR}}・{{UNDP}}・{{UNEP}}。' },
+  { id:'r57', cat:'bop', text:'{{TPP}}はアメリカが途中離脱・{{イギリス}}が加入。{{RCEP}}はASEAN＋日中韓を含む{{15か国}}。' },
+  { id:'r58', cat:'ethics', text:'哲学者：ソクラテス（{{無知の知}}）、プラトン（{{イデア論}}）、ベーコン（{{帰納法}}）、デカルト（{{演繹法}}）、サルトル（{{アンガージュマン}}）。' },
+  { id:'r59', cat:'ethics', text:'現代思想：ハーバーマス（{{コミュニケーション・対話}}）、セン（{{潜在能力}}）、ロールズ（{{正義論・無知のヴェール}}）、フリードマン（{{新自由主義}}）。' },
+  { id:'r60', cat:'ethics', text:'青年期：ルソー（{{第2の誕生}}）、ホリングワース（{{心理的離乳}}）、ビューラー（{{第2反抗期}}）、レヴィン（{{マージナルマン}}）、エリクソン（{{モラトリアム}}）。', goro:'ルソー誕生・ホリング離乳・ビューラー反抗・レヴィンマン・エリクリアム' }
 ];
 
-// 重要判例16件
+/* =========================================================
+   5. 重要判例16件・年表・英略語
+   ========================================================= */
 const CASES_DATA = [
   { id:'c1', cat:'const', group:'自由権', name:'三菱樹脂訴訟', issue:'思想・信条を理由とする採用拒否の不当性', summary:'最高裁は、憲法の人権規定は直接私人間には適用されないとし、会社の採用拒否は違法ではないと判断。', uncon:false },
   { id:'c2', cat:'const', group:'自由権', name:'津地鎮祭訴訟', issue:'地鎮祭の費用を公金から支出したことの違憲性', summary:'最高裁は、地鎮祭は世俗的な行事となっており宗教的活動にはあたらないとして合憲と判断。', uncon:false },
@@ -557,19 +615,19 @@ const CASES_DATA = [
   { id:'c16', cat:'const', group:'その他違憲', name:'在外邦人の国民審査', issue:'国民審査法で在外邦人の規定がないことの合憲性', summary:'最高裁は、憲法第15条の公務員の選定・罷免権に反するとして違憲と判断。', uncon:true }
 ];
 
-// 年代並べ替え 6テーマ
 const TIMELINE_THEMES = [
-  { id:'t1', title:'冷戦・国際政治史', items:[
+  { id:'t1', title:'国際政治史（冷戦）', items:[
     { y:1945, t:'ヤルタ会談' }, { y:1947, t:'トルーマン・ドクトリン／コミンフォルム結成' },
     { y:1949, t:'NATO発足／COMECON結成' }, { y:1955, t:'ワルシャワ条約機構（WTO）発足' },
     { y:1962, t:'キューバ危機（デタントへ）' }, { y:1968, t:'プラハの春（WTO軍が鎮圧）' },
     { y:1972, t:'ニクソン訪中' }, { y:1979, t:'米中国交正常化／ソ連アフガン侵攻' },
     { y:1989, t:'ベルリンの壁崩壊／マルタ会談' }, { y:1991, t:'ソ連崩壊' }
   ]},
-  { id:'t2', title:'国際通貨体制史', items:[
-    { y:1944, t:'ブレトン・ウッズ協定（金1オンス=35ドル）' }, { y:1971.1, t:'ニクソン・ショック（金・ドル交換停止）' },
-    { y:1971.2, t:'スミソニアン協定（1ドル=308円）' }, { y:1973, t:'主要国が変動為替相場制に移行' },
-    { y:1976, t:'キングストン合意（変動相場制の正式承認）' }, { y:1985, t:'プラザ合意（G5・ドル高是正）' }
+  { id:'t2', title:'国際経済史（通貨・貿易）', items:[
+    { y:1944, t:'ブレトン・ウッズ協定（金1オンス=35ドル）' }, { y:1948, t:'GATT発足' },
+    { y:1971.1, t:'ニクソン・ショック（金・ドル交換停止）' }, { y:1971.2, t:'スミソニアン協定（1ドル=308円）' },
+    { y:1973, t:'主要国が変動為替相場制に移行' }, { y:1976, t:'キングストン合意（変動相場制の正式承認）' },
+    { y:1985, t:'プラザ合意（G5・ドル高是正）' }, { y:1995, t:'WTO（世界貿易機関）発足' }
   ]},
   { id:'t3', title:'日本の安全保障', items:[
     { y:1950, t:'警察予備隊設置（朝鮮戦争）' }, { y:1951, t:'日米安全保障条約締結' },
@@ -578,27 +636,15 @@ const TIMELINE_THEMES = [
     { y:2009, t:'海賊対処法制定（ソマリア沖）' }, { y:2015, t:'安全保障関連法制定（集団的自衛権）' },
     { y:2022, t:'国家安全保障戦略決定（反撃能力・GDP2%）' }
   ]},
-  { id:'t4', title:'核軍縮・米ソ軍縮条約', items:[
+  { id:'t4', title:'軍縮・環境・中国経済', items:[
     { y:1963, t:'部分的核実験禁止条約（PTBT）' }, { y:1968, t:'核拡散防止条約（NPT）' },
-    { y:1972, t:'戦略兵器制限条約（SALTⅠ）' }, { y:1987, t:'中距離核戦力（INF）全廃条約' },
-    { y:1991, t:'戦略兵器削減条約（STARTⅠ）' }, { y:1996, t:'包括的核実験禁止条約（CTBT）' },
-    { y:2002, t:'モスクワ条約（戦略攻撃兵器削減）' }, { y:2010, t:'新戦略兵器削減条約（新START）' },
-    { y:2017, t:'核兵器禁止条約' }
-  ]},
-  { id:'t5', title:'GATTラウンド〜WTO', items:[
-    { y:1948, t:'GATT発足' }, { y:1964, t:'ケネディ・ラウンド（関税35%引下げ）' },
-    { y:1973, t:'東京ラウンド（非関税障壁低減）' }, { y:1986, t:'ウルグアイ・ラウンド（サービス・知財・農業）' },
-    { y:1995, t:'WTO（世界貿易機関）発足' }, { y:2001, t:'ドーハ・ラウンド開始' }
-  ]},
-  { id:'t6', title:'中国経済＆アイヌ政策', items:[
-    { y:1899, t:'北海道旧土人保護法（同化政策）' }, { y:1978, t:'中国：改革開放政策（鄧小平）' },
-    { y:1993, t:'中国：社会主義市場経済' }, { y:1997, t:'アイヌ文化振興法（文化振興のみ）' },
-    { y:2001, t:'中国：WTO加盟（江沢民）' }, { y:2013, t:'中国：一帯一路（習近平）' },
-    { y:2019, t:'アイヌ施策推進法（先住民族明記）' }
+    { y:1972, t:'国連人間環境会議（ストックホルム）／SALTⅠ' }, { y:1978, t:'中国：改革開放政策（鄧小平）' },
+    { y:1987, t:'中距離核戦力（INF）全廃条約' }, { y:1992, t:'地球サミット（リオデジャネイロ）' },
+    { y:1996, t:'包括的核実験禁止条約（CTBT・未発効）' }, { y:2001, t:'中国：WTO加盟（江沢民）' },
+    { y:2013, t:'中国：一帯一路（習近平）' }, { y:2017, t:'核兵器禁止条約（日本未批准）' }
   ]}
 ];
 
-// 英略語一覧 (37種)
 const ABBR_DATA = [
   { code:'ILO', jp:'国際労働機関', grp:'国連専門機関' },
   { code:'UNESCO', jp:'国連教育科学文化機関', grp:'国連専門機関' },
@@ -620,7 +666,7 @@ const ABBR_DATA = [
   { code:'NI', jp:'国民所得', grp:'経済指標' },
   { code:'NNW', jp:'国民純福祉', grp:'経済指標' },
   { code:'GATT', jp:'関税及び貿易に関する一般協定（1948年）', grp:'貿易' },
-  { code:'WTO', jp:'世界貿易機関（1995年）', grp:'貿易' },
+  { code:'WTO', jp:'世界貿易機関（1995年・ネガティブコンセンサス）', grp:'貿易' },
   { code:'FTA', jp:'自由貿易協定', grp:'貿易' },
   { code:'EPA', jp:'経済連携協定（人の移動も含む）', grp:'貿易' },
   { code:'ECSC', jp:'欧州石炭鉄鋼共同体', grp:'EU' },
@@ -636,20 +682,22 @@ const ABBR_DATA = [
   { code:'TPP', jp:'環太平洋パートナーシップ協定（米離脱・英加入）', grp:'地域経済統合' },
   { code:'RCEP', jp:'地域的な包括的経済連携（ASEAN+日中韓15か国）', grp:'地域経済統合' },
   { code:'OECD', jp:'経済協力開発機構', grp:'国際協力' },
-  { code:'DAC', jp:'開発援助委員会（OECD下部組織）', grp:'国際協力' }
+  { code:'DAC', jp:'開発援助委員会（OECD下部組織）', grp:'国際協力' },
+  { code:'IMF', jp:'国際通貨基金（ブレトン・ウッズ協定）', grp:'国際金融' },
+  { code:'IBRD', jp:'国際復興開発銀行（世界銀行）', grp:'国際金融' }
 ];
 
 /* =========================================================
-   2. 永続化エンジン（Firebase Firestore + フォールバック）
+   6. 永続保存エンジン（localStorage + 引き継ぎコード）
    ========================================================= */
 const LOCAL_KEY = 'seikei_master_v2_data';
 const defaultData = () => ({
-  theme: 'light',
-  autoRemoveReview: true, // 正解時に要復習を自動解除
-  history: {},            // { [qId]: { ok: number, ng: number, lastOk: boolean, lastAt: number } }
-  wrongIds: [],           // 要復習リスト（qId）
-  redDoneIds: [],         // 赤シート習得済みID
-  sessions: [],           // [{ at, mode, score, total }] 最大40件
+  autoRemoveReview: true,
+  history: {},
+  wrongIds: [],
+  redDoneIds: [],
+  sessions: [],
+  studyDays: [], // ['2026-12-15', ...]
   totalAnswered: 0,
   totalCorrect: 0,
   curStreak: 0,
@@ -658,168 +706,117 @@ const defaultData = () => ({
 });
 
 let data = defaultData();
-let db = null;
-let currentUser = null;
-let appId = typeof __app_id !== 'undefined' ? __app_id : 'seikei-master-app';
-let saveTimer = null;
 
-function setSyncStatus(mode, text) {
-  const el = document.getElementById('syncBadge');
-  el.className = 'sync-badge ' + (mode === 'saving' ? 'saving' : mode === 'local' ? 'local' : '');
-  el.textContent = text;
+function loadData() {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_KEY);
+    if (raw) data = { ...defaultData(), ...JSON.parse(raw) };
+  } catch (e) { console.warn(e); }
 }
+
+function saveData() {
+  data.updatedAt = Date.now();
+  const today = new Date().toISOString().slice(0, 10);
+  if (!data.studyDays) data.studyDays = [];
+  if (!data.studyDays.includes(today)) data.studyDays.push(today);
+  try {
+    window.localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+    const badge = document.getElementById('saveBadge');
+    badge.textContent = '💾 保存済み';
+    clearTimeout(badge._tm);
+    badge._tm = setTimeout(() => { badge.textContent = '💾 自動保存中'; }, 1200);
+  } catch (e) { console.warn(e); }
+  updateHeaderUI();
+}
+
+function recordAnswer(id, isCorrect) {
+  const prev = data.history[id] || { ok: 0, ng: 0, lastOk: false, lastAt: 0 };
+  if (isCorrect) {
+    prev.ok++; prev.lastOk = true;
+    data.totalCorrect++; data.curStreak++;
+    if (data.curStreak > data.maxStreak) data.maxStreak = data.curStreak;
+    if (data.autoRemoveReview) data.wrongIds = data.wrongIds.filter(x => x !== id);
+  } else {
+    prev.ng++; prev.lastOk = false; data.curStreak = 0;
+    if (!data.wrongIds.includes(id)) data.wrongIds.push(id);
+  }
+  prev.lastAt = Date.now();
+  data.history[id] = prev;
+  data.totalAnswered++;
+  saveData();
+}
+
+function recordSession(mode, score, total) {
+  data.sessions.unshift({ at: Date.now(), mode, score, total });
+  if (data.sessions.length > 40) data.sessions = data.sessions.slice(0, 40);
+  saveData();
+}
+
+// 連続学習日数計算
+function calcStudyStreak() {
+  if (!data.studyDays || data.studyDays.length === 0) return 0;
+  const set = new Set(data.studyDays);
+  let streak = 0;
+  const d = new Date();
+  while (true) {
+    const key = d.toISOString().slice(0, 10);
+    if (set.has(key)) { streak++; d.setDate(d.getDate() - 1); }
+    else if (streak === 0) { d.setDate(d.getDate() - 1); if (!set.has(d.toISOString().slice(0, 10))) break; }
+    else break;
+  }
+  return streak;
+}
+
+// UTF-8対応 Base64 エンコード / デコード（引き継ぎコード用）
+function encodeTransferCode(obj) {
+  const json = JSON.stringify(obj);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function decodeTransferCode(str) {
+  const bin = atob(str.trim());
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function copyTextFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, 999999);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+/* =========================================================
+   7. 共通ヘルパー
+   ========================================================= */
+let currentTab = 'quiz';
+const appMain = document.getElementById('appMain');
 
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._tm);
-  t._tm = setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-// ローカル保存ヘルパー（Firebase利用不可時のフォールバック兼用）
-function saveLocal() {
-  try { window.localStorage.setItem(LOCAL_KEY, JSON.stringify(data)); } catch {}
-}
-function loadLocal() {
-  try {
-    const raw = window.localStorage.getItem(LOCAL_KEY);
-    return raw ? { ...defaultData(), ...JSON.parse(raw) } : null;
-  } catch { return null; }
-}
-
-async function initStorage() {
-  // まずローカルから即時復元（体感速度向上）
-  const local = loadLocal();
-  if (local) data = local;
-  applyTheme();
-  updateHeaderUI();
-  render();
-
-  // Firebase Firestore 初期化（__firebase_config がある場合）
-  if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-    try {
-      const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-      const app = initializeApp(cfg);
-      const auth = getAuth(app);
-      db = getFirestore(app);
-
-      // RULE 3: 必ず先に認証を完了させる
-      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-        const cred = await signInWithCustomToken(auth, __initial_auth_token);
-        currentUser = cred.user;
-      } else {
-        const cred = await signInAnonymously(auth);
-        currentUser = cred.user;
-      }
-
-      if (currentUser) {
-        // RULE 1: /artifacts/{appId}/users/{userId}/studyData/main
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'studyData', 'main');
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          const cloud = { ...defaultData(), ...snap.data() };
-          // クラウドの方が新しい、またはローカルが空ならクラウドを採用
-          if ((cloud.updatedAt || 0) >= (data.updatedAt || 0)) {
-            data = cloud;
-            saveLocal();
-            applyTheme();
-            updateHeaderUI();
-            render();
-          } else {
-            await persistToCloud();
-          }
-        } else if (data.updatedAt > 0) {
-          await persistToCloud();
-        }
-        setSyncStatus('cloud', '☁️ 保存済み');
-        return;
-      }
-    } catch (e) {
-      console.warn('Firestore fallback to local:', e);
-    }
-  }
-  setSyncStatus('local', '📱 端末保存');
-}
-
-async function persistToCloud() {
-  if (!db || !currentUser) {
-    setSyncStatus('local', '📱 端末保存');
-    return;
-  }
-  try {
-    const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'studyData', 'main');
-    await setDoc(ref, data);
-    setSyncStatus('cloud', '☁️ 保存済み');
-  } catch (e) {
-    console.warn('Cloud save error:', e);
-    setSyncStatus('local', '📱 端末保存');
-  }
-}
-
-function scheduleSave() {
-  data.updatedAt = Date.now();
-  saveLocal();
-  updateHeaderUI();
-  if (db && currentUser) {
-    setSyncStatus('saving', '🔄 保存中...');
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => persistToCloud(), 450);
-  } else {
-    setSyncStatus('local', '📱 端末保存');
-  }
-}
-
-// 解答記録（全モード共通）
-function recordAnswer(id, isCorrect) {
-  const prev = data.history[id] || { ok: 0, ng: 0, lastOk: false, lastAt: 0 };
-  if (isCorrect) {
-    prev.ok++;
-    prev.lastOk = true;
-    data.totalCorrect++;
-    data.curStreak++;
-    if (data.curStreak > data.maxStreak) data.maxStreak = data.curStreak;
-    if (data.autoRemoveReview) {
-      data.wrongIds = data.wrongIds.filter(x => x !== id);
-    }
-  } else {
-    prev.ng++;
-    prev.lastOk = false;
-    data.curStreak = 0;
-    if (!data.wrongIds.includes(id)) data.wrongIds.push(id);
-  }
-  prev.lastAt = Date.now();
-  data.history[id] = prev;
-  data.totalAnswered++;
-  scheduleSave();
-}
-
-// セッションログ記録
-function recordSession(mode, score, total) {
-  data.sessions.unshift({ at: Date.now(), mode, score, total });
-  if (data.sessions.length > 40) data.sessions = data.sessions.slice(0, 40);
-  scheduleSave();
-}
-
-/* =========================================================
-   3. 共通ヘルパー & ヘッダー更新
-   ========================================================= */
-let currentTab = 'quiz';
-const appMain = document.getElementById('appMain');
-
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', data.theme);
-  document.getElementById('themeBtn').textContent = data.theme === 'dark' ? '☀️' : '🌙';
+  t._tm = setTimeout(() => t.classList.remove('show'), 2300);
 }
 
 function getMasteredCount() {
-  const qMastered = [...QUIZ_DATA, ...OX_DATA, ...CASES_DATA].filter(x => (data.history[x.id]?.ok || 0) > 0).length;
-  return qMastered + data.redDoneIds.length;
+  const qM = [...QUIZ_DATA, ...OX_DATA, ...CASES_DATA].filter(x => (data.history[x.id]?.ok || 0) > 0).length;
+  return qM + data.redDoneIds.length;
 }
 function getTotalTrackable() {
   return QUIZ_DATA.length + OX_DATA.length + CASES_DATA.length + RED_DATA.length;
 }
-
 function updateHeaderUI() {
   const done = getMasteredCount();
   const total = getTotalTrackable();
@@ -841,23 +838,23 @@ function shuffle(arr) {
 function catName(id) { return (CATEGORIES.find(c => c.id === id) || {}).name || ''; }
 function fmtDate(ts) {
   const d = new Date(ts);
-  const m = d.getMonth() + 1, day = d.getDate();
-  const h = String(d.getHours()).padStart(2, '0'), min = String(d.getMinutes()).padStart(2, '0');
-  return `${m}/${day} ${h}:${min}`;
+  return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
 }
 
 /* =========================================================
-   4. タブ1: 4択クイズ
+   8. タブ1: 4択クイズ
    ========================================================= */
-let qCfg = { cat: 'all', filter: 'all', count: 10 }; // filter: 'all' | 'unanswered' | 'wrong'
+let qCfg = { cat: 'all', filter: 'new', count: 10 };
 let qSession = null;
 
 function renderQuiz() {
   if (!qSession) {
     const byCat = QUIZ_DATA.filter(x => qCfg.cat === 'all' || x.cat === qCfg.cat);
-    const wrongCnt = byCat.filter(x => data.wrongIds.includes(x.id)).length;
+    const newCnt = byCat.filter(x => x.isNew).length;
     const unansCnt = byCat.filter(x => !data.history[x.id]).length;
+    const wrongCnt = byCat.filter(x => data.wrongIds.includes(x.id)).length;
     const pool = byCat.filter(x => {
+      if (qCfg.filter === 'new') return x.isNew;
       if (qCfg.filter === 'wrong') return data.wrongIds.includes(x.id);
       if (qCfg.filter === 'unanswered') return !data.history[x.id];
       return true;
@@ -869,8 +866,9 @@ function renderQuiz() {
 
         <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;">出題フィルター</div>
         <div class="pill-row">
+          <button class="pill new-pill ${qCfg.filter==='new'?'active':''}" data-qf="new">🆕 追加分のみ (${newCnt})</button>
           <button class="pill ${qCfg.filter==='all'?'active':''}" data-qf="all">すべて (${byCat.length})</button>
-          <button class="pill ${qCfg.filter==='unanswered'?'active':''}" data-qf="unanswered">🆕 未解答のみ (${unansCnt})</button>
+          <button class="pill ${qCfg.filter==='unanswered'?'active':''}" data-qf="unanswered">未解答のみ (${unansCnt})</button>
           <button class="pill warn-pill ${qCfg.filter==='wrong'?'active':''}" data-qf="wrong">🔥 要復習のみ (${wrongCnt})</button>
         </div>
 
@@ -906,7 +904,7 @@ function renderQuiz() {
       <div class="card" style="text-align:center;">
         <div style="font-size:2.4rem;">${rate >= 80 ? '🎉' : '💪'}</div>
         <h2 style="margin:6px 0;">4択結果：${qSession.score} / ${qSession.list.length} 問正解</h2>
-        <p style="color:var(--text-muted);margin:0 0 16px;">正答率 ${rate}%（学習履歴に保存されました）</p>
+        <p style="color:var(--text-muted);margin:0 0 16px;">正答率 ${rate}%（履歴に自動保存されました）</p>
         <div style="display:flex;gap:10px;">
           <button class="btn btn-outline btn-block" id="qBackBtn">設定に戻る</button>
           <button class="btn btn-primary btn-block" id="qRetryBtn">もう一度</button>
@@ -928,8 +926,11 @@ function renderQuiz() {
   appMain.innerHTML = `
     <div class="card">
       <div class="q-meta">
-        <span class="cat-tag">${catName(item.cat)}</span>
-        <span>${h ? `過去: ○${h.ok} / ×${h.ng}　` : '🆕 初見　'}第 ${qSession.idx + 1} / ${qSession.list.length} 問</span>
+        <span style="display:flex;align-items:center;gap:5px;">
+          ${item.isNew ? '<span class="new-badge">NEW</span>' : ''}
+          <span class="cat-tag">${catName(item.cat)}</span>
+        </span>
+        <span>${h ? `✅${h.ok} / ❌${h.ng}　` : '初見　'}第 ${qSession.idx + 1} / ${qSession.list.length} 問</span>
       </div>
       <p class="q-text">${item.q}</p>
       <div class="choices">
@@ -972,13 +973,9 @@ function renderQuiz() {
         </button>
       `;
       document.getElementById('qNextBtn').onclick = () => {
-        qSession.idx++;
-        qSession.answered = false;
-        if (qSession.idx >= qSession.list.length) {
-          recordSession('📝 4択クイズ', qSession.score, qSession.list.length);
-        } else {
-          qSession.choices = shuffle(qSession.list[qSession.idx].o);
-        }
+        qSession.idx++; qSession.answered = false;
+        if (qSession.idx >= qSession.list.length) recordSession('📝 4択クイズ', qSession.score, qSession.list.length);
+        else qSession.choices = shuffle(qSession.list[qSession.idx].o);
         renderQuiz();
       };
     };
@@ -986,17 +983,19 @@ function renderQuiz() {
 }
 
 /* =========================================================
-   5. タブ2: ○×正誤判定
+   9. タブ2: ○×判定
    ========================================================= */
-let oxCfg = { cat: 'all', filter: 'all' };
+let oxCfg = { cat: 'all', filter: 'new' };
 let oxSession = null;
 
 function renderOX() {
   if (!oxSession) {
     const byCat = OX_DATA.filter(x => oxCfg.cat === 'all' || x.cat === oxCfg.cat);
-    const wrongCnt = byCat.filter(x => data.wrongIds.includes(x.id)).length;
+    const newCnt = byCat.filter(x => x.isNew).length;
     const unansCnt = byCat.filter(x => !data.history[x.id]).length;
+    const wrongCnt = byCat.filter(x => data.wrongIds.includes(x.id)).length;
     const pool = byCat.filter(x => {
+      if (oxCfg.filter === 'new') return x.isNew;
       if (oxCfg.filter === 'wrong') return data.wrongIds.includes(x.id);
       if (oxCfg.filter === 'unanswered') return !data.history[x.id];
       return true;
@@ -1006,8 +1005,9 @@ function renderOX() {
       <div class="card">
         <div class="section-title">⭕ ○×ひっかけ判定 <span class="cat-tag">全${OX_DATA.length}問</span></div>
         <div class="pill-row">
+          <button class="pill new-pill ${oxCfg.filter==='new'?'active':''}" data-oxf="new">🆕 追加分のみ (${newCnt})</button>
           <button class="pill ${oxCfg.filter==='all'?'active':''}" data-oxf="all">すべて (${byCat.length})</button>
-          <button class="pill ${oxCfg.filter==='unanswered'?'active':''}" data-oxf="unanswered">🆕 未解答のみ (${unansCnt})</button>
+          <button class="pill ${oxCfg.filter==='unanswered'?'active':''}" data-oxf="unanswered">未解答のみ (${unansCnt})</button>
           <button class="pill warn-pill ${oxCfg.filter==='wrong'?'active':''}" data-oxf="wrong">🔥 要復習のみ (${wrongCnt})</button>
         </div>
         <div class="pill-row">
@@ -1021,8 +1021,7 @@ function renderOX() {
     appMain.querySelectorAll('[data-oxf]').forEach(b => b.onclick = () => { oxCfg.filter = b.dataset.oxf; renderOX(); });
     appMain.querySelectorAll('[data-oxcat]').forEach(b => b.onclick = () => { oxCfg.cat = b.dataset.oxcat; renderOX(); });
     document.getElementById('oxStartBtn').onclick = () => {
-      oxSession = { list: shuffle(pool), idx: 0, score: 0, answered: false };
-      renderOX();
+      oxSession = { list: shuffle(pool), idx: 0, score: 0, answered: false }; renderOX();
     };
     return;
   }
@@ -1033,7 +1032,7 @@ function renderOX() {
       <div class="card" style="text-align:center;">
         <div style="font-size:2.4rem;">${rate >= 80 ? '🏆' : '🔥'}</div>
         <h2 style="margin:6px 0;">○×判定 完了：${oxSession.score} / ${oxSession.list.length}</h2>
-        <p style="color:var(--text-muted);margin:0 0 16px;">正答率 ${rate}%（学習履歴に保存されました）</p>
+        <p style="color:var(--text-muted);margin:0 0 16px;">正答率 ${rate}%（履歴に自動保存されました）</p>
         <div style="display:flex;gap:10px;">
           <button class="btn btn-outline btn-block" id="oxBackBtn">設定に戻る</button>
           <button class="btn btn-primary btn-block" id="oxRetryBtn">もう一度</button>
@@ -1042,8 +1041,7 @@ function renderOX() {
     `;
     document.getElementById('oxBackBtn').onclick = () => { oxSession = null; renderOX(); };
     document.getElementById('oxRetryBtn').onclick = () => {
-      oxSession = { list: shuffle(oxSession.list), idx: 0, score: 0, answered: false };
-      renderOX();
+      oxSession = { list: shuffle(oxSession.list), idx: 0, score: 0, answered: false }; renderOX();
     };
     return;
   }
@@ -1053,8 +1051,11 @@ function renderOX() {
   appMain.innerHTML = `
     <div class="card">
       <div class="q-meta">
-        <span class="cat-tag">${catName(item.cat)}</span>
-        <span>${h ? `過去: ○${h.ok} / ×${h.ng}　` : '🆕 初見　'}第 ${oxSession.idx + 1} / ${oxSession.list.length} 問</span>
+        <span style="display:flex;align-items:center;gap:5px;">
+          ${item.isNew ? '<span class="new-badge">NEW</span>' : ''}
+          <span class="cat-tag">${catName(item.cat)}</span>
+        </span>
+        <span>${h ? `✅${h.ok} / ❌${h.ng}　` : '初見　'}第 ${oxSession.idx + 1} / ${oxSession.list.length} 問</span>
       </div>
       <p class="q-text">${item.q}</p>
       <div class="ox-grid">
@@ -1091,9 +1092,7 @@ function renderOX() {
     `;
     document.getElementById('oxNextBtn').onclick = () => {
       oxSession.idx++; oxSession.answered = false;
-      if (oxSession.idx >= oxSession.list.length) {
-        recordSession('⭕ ○×判定', oxSession.score, oxSession.list.length);
-      }
+      if (oxSession.idx >= oxSession.list.length) recordSession('⭕ ○×判定', oxSession.score, oxSession.list.length);
       renderOX();
     };
   };
@@ -1102,14 +1101,17 @@ function renderOX() {
 }
 
 /* =========================================================
-   6. タブ3: 赤シート暗記
+   10. タブ3: 赤シート暗記
    ========================================================= */
-let redCfg = { cat: 'all', onlyUndone: false, allOpen: false };
+let redCfg = { cat: 'all', filter: 'new', allOpen: false };
 
 function renderRed() {
-  const list = RED_DATA.filter(item => {
-    if (redCfg.cat !== 'all' && item.cat !== redCfg.cat) return false;
-    if (redCfg.onlyUndone && data.redDoneIds.includes(item.id)) return false;
+  const byCat = RED_DATA.filter(item => redCfg.cat === 'all' || item.cat === redCfg.cat);
+  const newCnt = byCat.filter(x => x.isNew).length;
+  const undoneCnt = byCat.filter(x => !data.redDoneIds.includes(x.id)).length;
+  const list = byCat.filter(item => {
+    if (redCfg.filter === 'new') return item.isNew;
+    if (redCfg.filter === 'undone') return !data.redDoneIds.includes(item.id);
     return true;
   });
 
@@ -1117,16 +1119,16 @@ function renderRed() {
     <div class="card">
       <div class="section-title">🟥 赤シート暗記 <span class="cat-tag">${data.redDoneIds.length}/${RED_DATA.length} 習得済</span></div>
       <div class="pill-row">
+        <button class="pill new-pill ${redCfg.filter==='new'?'active':''}" data-rf="new">🆕 追加分のみ (${newCnt})</button>
+        <button class="pill ${redCfg.filter==='all'?'active':''}" data-rf="all">すべて (${byCat.length})</button>
+        <button class="pill warn-pill ${redCfg.filter==='undone'?'active':''}" data-rf="undone">未習得のみ (${undoneCnt})</button>
+      </div>
+      <div class="pill-row">
         ${CATEGORIES.map(c => `<button class="pill ${redCfg.cat===c.id?'active':''}" data-rcat="${c.id}">${c.name}</button>`).join('')}
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-outline btn-sm" id="redToggleAll">${redCfg.allOpen ? '🟥 すべて隠す' : '👀 すべて表示'}</button>
-        <button class="btn ${redCfg.onlyUndone ? 'btn-rose' : 'btn-outline'} btn-sm" id="redUndoneBtn">
-          ${redCfg.onlyUndone ? '🔥 未習得のみ表示中' : '📌 未習得だけ絞る'}
-        </button>
-      </div>
+      <button class="btn btn-outline btn-sm" id="redToggleAll">${redCfg.allOpen ? '🟥 すべて隠す' : '👀 すべて表示'}</button>
     </div>
-    ${list.length === 0 ? `<div class="card" style="text-align:center;color:var(--text-muted);">すべて習得済みです 🎉</div>` : ''}
+    ${list.length === 0 ? `<div class="card" style="text-align:center;color:var(--text-muted);">該当するカードはありません 🎉</div>` : ''}
     ${list.map(item => {
       const done = data.redDoneIds.includes(item.id);
       const htmlText = item.text.replace(/\{\{(.+?)\}\}/g, (_, w) =>
@@ -1135,7 +1137,10 @@ function renderRed() {
       return `
         <div class="red-card ${done ? 'memorized' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="cat-tag">${catName(item.cat)}</span>
+            <span style="display:flex;align-items:center;gap:5px;">
+              ${item.isNew ? '<span class="new-badge">NEW</span>' : ''}
+              <span class="cat-tag">${catName(item.cat)}</span>
+            </span>
             <span style="font-size:0.74rem;font-weight:700;color:${done?'var(--emerald)':'var(--text-muted)'}">${done?'✅ 覚えた':'未習得'}</span>
           </div>
           <div class="red-text">${htmlText}</div>
@@ -1150,23 +1155,23 @@ function renderRed() {
     }).join('')}
   `;
 
+  appMain.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { redCfg.filter = b.dataset.rf; renderRed(); });
   appMain.querySelectorAll('[data-rcat]').forEach(b => b.onclick = () => { redCfg.cat = b.dataset.rcat; renderRed(); });
   document.getElementById('redToggleAll').onclick = () => { redCfg.allOpen = !redCfg.allOpen; renderRed(); };
-  document.getElementById('redUndoneBtn').onclick = () => { redCfg.onlyUndone = !redCfg.onlyUndone; renderRed(); };
   appMain.querySelectorAll('.red-mask').forEach(el => el.onclick = () => el.classList.toggle('revealed'));
   appMain.querySelectorAll('[data-rdone]').forEach(b => {
     b.onclick = () => {
       const id = b.dataset.rdone;
       if (data.redDoneIds.includes(id)) data.redDoneIds = data.redDoneIds.filter(x => x !== id);
       else data.redDoneIds.push(id);
-      scheduleSave();
+      saveData();
       renderRed();
     };
   });
 }
 
 /* =========================================================
-   7. タブ4: 判例16件マスター
+   11. タブ4: 判例16件マスター
    ========================================================= */
 let caseSub = 'game';
 let caseOnlyUncon = false;
@@ -1180,7 +1185,7 @@ function renderCases() {
         <div class="card" style="text-align:center;">
           <div style="font-size:2rem;">⚖️</div>
           <h3 style="margin:6px 0;">最高裁「違憲」ジャッジ（全16判例）</h3>
-          <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 16px;">事件名と争点を見て【違憲判決】か【合憲・その他】かをスピード判定！結果も履歴に保存されます。</p>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 16px;">事件名と争点を見て【違憲判決】か【合憲・その他】かをスピード判定！</p>
           <button class="btn btn-primary btn-block" id="caseStartBtn">16判例チャレンジ開始</button>
         </div>
       `;
@@ -1189,7 +1194,7 @@ function renderCases() {
         <div class="card" style="text-align:center;">
           <div style="font-size:2.2rem;">⚖️</div>
           <h2 style="margin:6px 0;">判定終了：${caseSession.score} / 16 正解</h2>
-          <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 16px;">違憲判決6件（愛媛玉ぐし・薬事法・尊属殺人・非嫡出子・再婚禁止・在外邦人国民審査）を完璧に！</p>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 16px;">違憲判決6件（愛媛玉ぐし・薬事法・尊属殺人・非嫡出子・再婚禁止・在外邦人国民審査）を確実に押さえよう！</p>
           <button class="btn btn-primary btn-block" id="caseRetryBtn">もう一度挑戦</button>
         </div>
       `;
@@ -1197,10 +1202,7 @@ function renderCases() {
       const c = caseSession.list[caseSession.idx];
       body = `
         <div class="card">
-          <div class="q-meta">
-            <span class="cat-tag">${c.group}</span>
-            <span>${caseSession.idx + 1} / 16</span>
-          </div>
+          <div class="q-meta"><span class="cat-tag">${c.group}</span><span>${caseSession.idx + 1} / 16</span></div>
           <h3 style="margin:0 0 6px;font-size:1.12rem;">${c.name}</h3>
           <p style="margin:0 0 16px;font-size:0.88rem;color:var(--text-muted);">争点：${c.issue}</p>
           <div class="ox-grid">
@@ -1246,19 +1248,9 @@ function renderCases() {
   `;
 
   appMain.querySelectorAll('[data-csub]').forEach(b => b.onclick = () => { caseSub = b.dataset.csub; renderCases(); });
-  if (document.getElementById('caseStartBtn')) {
-    document.getElementById('caseStartBtn').onclick = () => {
-      caseSession = { list: shuffle(CASES_DATA), idx: 0, score: 0, answered: false }; renderCases();
-    };
-  }
-  if (document.getElementById('caseRetryBtn')) {
-    document.getElementById('caseRetryBtn').onclick = () => {
-      caseSession = { list: shuffle(CASES_DATA), idx: 0, score: 0, answered: false }; renderCases();
-    };
-  }
-  if (document.getElementById('caseFilterUncon')) {
-    document.getElementById('caseFilterUncon').onclick = () => { caseOnlyUncon = !caseOnlyUncon; renderCases(); };
-  }
+  if (document.getElementById('caseStartBtn')) document.getElementById('caseStartBtn').onclick = () => { caseSession = { list: shuffle(CASES_DATA), idx: 0, score: 0, answered: false }; renderCases(); };
+  if (document.getElementById('caseRetryBtn')) document.getElementById('caseRetryBtn').onclick = () => { caseSession = { list: shuffle(CASES_DATA), idx: 0, score: 0, answered: false }; renderCases(); };
+  if (document.getElementById('caseFilterUncon')) document.getElementById('caseFilterUncon').onclick = () => { caseOnlyUncon = !caseOnlyUncon; renderCases(); };
   if (document.getElementById('cBtnUncon')) {
     const judge = (pickUncon) => {
       if (caseSession.answered) return;
@@ -1267,7 +1259,6 @@ function renderCases() {
       const ok = pickUncon === c.uncon;
       if (ok) caseSession.score++;
       recordAnswer(c.id, ok);
-
       document.getElementById('cBtnUncon').disabled = document.getElementById('cBtnOther').disabled = true;
       document.getElementById(c.uncon ? 'cBtnUncon' : 'cBtnOther').classList.add('correct');
       if (!ok) document.getElementById(pickUncon ? 'cBtnUncon' : 'cBtnOther').classList.add('wrong');
@@ -1280,9 +1271,7 @@ function renderCases() {
       `;
       document.getElementById('caseNextBtn').onclick = () => {
         caseSession.idx++; caseSession.answered = false;
-        if (caseSession.idx >= caseSession.list.length) {
-          recordSession('⚖️ 判例16ジャッジ', caseSession.score, caseSession.list.length);
-        }
+        if (caseSession.idx >= caseSession.list.length) recordSession('⚖️ 判例16ジャッジ', caseSession.score, caseSession.list.length);
         renderCases();
       };
     };
@@ -1292,17 +1281,16 @@ function renderCases() {
 }
 
 /* =========================================================
-   8. タブ5: 年表・略語・比較表トレ
+   12. タブ5: 年表・略語・比較表トレ
    ========================================================= */
-let drillSub = 'timeline';
+let drillSub = 'table';
 let tlState = { themeId: 't1', cards: [], picked: [], checked: false };
 let abbrMode = 'quiz';
 let abbrQ = null;
 
 function initTimeline(themeId) {
   const theme = TIMELINE_THEMES.find(t => t.id === themeId) || TIMELINE_THEMES[0];
-  const sample = shuffle(theme.items).slice(0, 4);
-  tlState = { themeId: theme.id, cards: shuffle(sample), picked: [], checked: false };
+  tlState = { themeId: theme.id, cards: shuffle(shuffle(theme.items).slice(0, 4)), picked: [], checked: false };
 }
 function makeAbbrQuestion() {
   const target = ABBR_DATA[Math.floor(Math.random() * ABBR_DATA.length)];
@@ -1390,7 +1378,52 @@ function renderDrill() {
         <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 10px;">赤いセルをタップすると答えが表示されます。</p>
         <button class="btn btn-outline btn-sm" id="tblToggleAll" style="margin-bottom:12px;">👀 すべて開く / 閉じる</button>
 
-        <h4 style="margin:10px 0 6px;">① インターネット選挙運動（○×表）</h4>
+        <h4 style="margin:12px 0 6px;"><span class="new-badge">NEW</span> ① 国際収支の体系＆2023年主要国比較（100万ドル）</h4>
+        <div style="font-size:0.8rem;margin-bottom:8px;line-height:1.9;">
+          ・複式計上の関係式：①経常収支 ＋ ②資本移転等収支 − <span class="tap-cell">③金融収支</span> ＋ ④誤差脱漏 ＝ <span class="tap-cell">0</span><br>
+          ・金融収支 ＝ <span class="tap-cell">対外資産の増加</span> − <span class="tap-cell">対外負債の増加</span>（海外への投資 − 投資受け入れ）
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="drill-table">
+            <thead><tr><th>国</th><th>経常収支</th><th>貿易･サービス</th><th>第一次所得</th><th>金融収支</th><th>特徴・段階</th></tr></thead>
+            <tbody>
+              <tr><td><strong>日本</strong></td><td>+150,691</td><td>-69,106</td><td><span class="tap-cell">+249,397</span></td><td>+167,280</td><td><span class="tap-cell">成熟した債権国</span></td></tr>
+              <tr><td><strong>アメリカ</strong></td><td>-905,378</td><td>-784,891</td><td>+67,026</td><td><span class="tap-cell">-924,133</span></td><td><span class="tap-cell">国債･株の投資受入</span></td></tr>
+              <tr><td><strong>ドイツ</strong></td><td>+278,500</td><td>+192,845</td><td>+155,426</td><td>+258,355</td><td><span class="tap-cell">未成熟な債権国</span></td></tr>
+              <tr><td><strong>中国</strong></td><td>+252,987</td><td>+386,063</td><td><span class="tap-cell">-148,242</span></td><td>+214,243</td><td><span class="tap-cell">海外に工場建設等</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:14px 0 6px;"><span class="new-badge">NEW</span> ② 消費者保護3法＆日本型雇用慣行の変化</h4>
+        <div style="overflow-x:auto;">
+          <table class="drill-table">
+            <thead><tr><th>法律・項目</th><th>重要ポイント</th></tr></thead>
+            <tbody>
+              <tr><td><strong>消費者基本法</strong></td><td class="left"><span class="tap-cell">消費者団体訴訟制度</span>の導入など消費者政策の柱</td></tr>
+              <tr><td><strong>PL法（製造物責任法）</strong></td><td class="left">製品の「欠陥」があれば<span class="tap-cell">無過失責任</span></td></tr>
+              <tr><td><strong>特定商取引法</strong></td><td class="left">悪質な訪問販売等を規制、<span class="tap-cell">クーリング・オフ</span>制度</td></tr>
+              <tr><td><strong>労働組合の形態</strong></td><td class="left">日本＝<span class="tap-cell">企業別</span>（組織率<span class="tap-cell">20%未満</span>）、米国＝<span class="tap-cell">産業別</span></td></tr>
+              <tr><td><strong>雇用慣行の変化</strong></td><td class="left">終身雇用→<span class="tap-cell">非正規増加</span>、年功序列→<span class="tap-cell">成果主義</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:14px 0 6px;"><span class="new-badge">NEW</span> ③ 近年の選挙制度＆請求権</h4>
+        <div style="overflow-x:auto;">
+          <table class="drill-table">
+            <thead><tr><th>用語</th><th>対象・内容</th></tr></thead>
+            <tbody>
+              <tr><td><strong>アダムズ方式</strong></td><td class="left"><span class="tap-cell">衆議院</span>総選挙で各都道府県の議席数を<span class="tap-cell">人口比率</span>で配分</td></tr>
+              <tr><td><strong>特定枠</strong></td><td class="left"><span class="tap-cell">参議院比例代表</span>で政党指定候補を優先当選</td></tr>
+              <tr><td><strong>合区</strong></td><td class="left">参議院選挙区：<span class="tap-cell">鳥取・島根</span>と<span class="tap-cell">徳島・高知</span></td></tr>
+              <tr><td><strong>刑事補償請求権</strong></td><td class="left">抑留・拘禁後に<span class="tap-cell">無罪判決</span>→国に補償請求（40条）</td></tr>
+              <tr><td><strong>国家賠償請求権</strong></td><td class="left"><span class="tap-cell">公務員の不法行為</span>に対して賠償請求（17条）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:14px 0 6px;">④ インターネット選挙運動（○×表）</h4>
         <table class="drill-table">
           <thead><tr><th>手段</th><th>政党 / 候補者</th><th>有権者</th></tr></thead>
           <tbody>
@@ -1401,7 +1434,7 @@ function renderDrill() {
           </tbody>
         </table>
 
-        <h4 style="margin:14px 0 6px;">② 会社の4種類（2005年会社法）</h4>
+        <h4 style="margin:14px 0 6px;">⑤ 会社の4種類（2005年会社法）</h4>
         <div style="overflow-x:auto;">
           <table class="drill-table">
             <thead><tr><th>会社</th><th>出資者（責任）</th><th>持分・株式譲渡</th></tr></thead>
@@ -1414,29 +1447,9 @@ function renderDrill() {
           </table>
         </div>
 
-        <h4 style="margin:14px 0 6px;">③ 臓器移植法の改正（2009年）</h4>
-        <div style="overflow-x:auto;">
-          <table class="drill-table">
-            <thead><tr><th>項目</th><th>改正前</th><th>改正後</th></tr></thead>
-            <tbody>
-              <tr><td class="left">脳死判定・提供要件</td><td>本人の書面意思＋家族承諾</td><td><span class="tap-cell">本人意思不明でも家族書面承諾で可</span></td></tr>
-              <tr><td class="left">親族への優先提供</td><td>できない</td><td><span class="tap-cell">できる（条件あり）</span></td></tr>
-              <tr><td class="left">年齢制限</td><td>15歳以上の書面意思が必要</td><td><span class="tap-cell">家族承諾で15歳未満も提供可</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4 style="margin:14px 0 6px;">④ 資金調達マトリクス</h4>
-        <table class="drill-table">
-          <thead><tr><th>金融形態</th><th>自己資本</th><th>他人資本（返済必要）</th></tr></thead>
-          <tbody>
-            <tr><th>直接金融</th><td><span class="tap-cell">株式</span></td><td><span class="tap-cell">社債</span></td></tr>
-            <tr><th>間接金融</th><td>—</td><td><span class="tap-cell">銀行からの借入金</span></td></tr>
-          </tbody>
-        </table>
-
-        <h4 style="margin:14px 0 6px;">⑤ 国民所得・国富・GDPデフレーター計算式</h4>
-        <div style="font-size:0.84rem;line-height:2.1;">
+        <h4 style="margin:14px 0 6px;">⑥ 臓器移植法の改正（2009年）＆国民経済計算式</h4>
+        <div style="font-size:0.82rem;line-height:2.1;">
+          ・臓器移植法改正後：本人意思不明でも<span class="tap-cell">家族の書面承諾</span>で提供可、<span class="tap-cell">15歳未満</span>からも可能<br>
           ・GDP ＝ 国内の総生産額 − <span class="tap-cell">中間生産物</span><br>
           ・GNP ＝ GDP ＋ <span class="tap-cell">海外からの純所得</span>（＝<span class="tap-cell">GNI</span>）<br>
           ・NNP ＝ GNP − <span class="tap-cell">固定資本減耗</span><br>
@@ -1450,9 +1463,9 @@ function renderDrill() {
 
   appMain.innerHTML = `
     <div class="sub-tabs">
+      <button class="sub-tab ${drillSub==='table'?'active':''}" data-dsub="table">📊 比較表＆式</button>
       <button class="sub-tab ${drillSub==='timeline'?'active':''}" data-dsub="timeline">⏳ 年代並べ替え</button>
       <button class="sub-tab ${drillSub==='abbr'?'active':''}" data-dsub="abbr">🔤 英略語</button>
-      <button class="sub-tab ${drillSub==='table'?'active':''}" data-dsub="table">📊 比較表＆式</button>
     </div>
     ${body}
   `;
@@ -1481,12 +1494,8 @@ function renderDrill() {
       renderDrill();
     };
   }
-  if (document.getElementById('tlNextBtn')) {
-    document.getElementById('tlNextBtn').onclick = () => { initTimeline(tlState.themeId); renderDrill(); };
-  }
-  if (document.getElementById('abbrSwitchBtn')) {
-    document.getElementById('abbrSwitchBtn').onclick = () => { abbrMode = abbrMode === 'quiz' ? 'list' : 'quiz'; renderDrill(); };
-  }
+  if (document.getElementById('tlNextBtn')) document.getElementById('tlNextBtn').onclick = () => { initTimeline(tlState.themeId); renderDrill(); };
+  if (document.getElementById('abbrSwitchBtn')) document.getElementById('abbrSwitchBtn').onclick = () => { abbrMode = abbrMode === 'quiz' ? 'list' : 'quiz'; renderDrill(); };
   appMain.querySelectorAll('[data-ach]').forEach(btn => {
     btn.onclick = () => {
       if (abbrQ.answered) return;
@@ -1496,7 +1505,7 @@ function renderDrill() {
       data.totalAnswered++;
       if (ok) { data.totalCorrect++; data.curStreak++; if (data.curStreak > data.maxStreak) data.maxStreak = data.curStreak; }
       else { data.curStreak = 0; }
-      scheduleSave();
+      saveData();
 
       appMain.querySelectorAll('[data-ach]').forEach((b, i) => {
         b.disabled = true;
@@ -1523,13 +1532,13 @@ function renderDrill() {
 }
 
 /* =========================================================
-   9. タブ6: 学習履歴・分析ダッシュボード
+   13. タブ6: 学習履歴・分析＆引き継ぎコード
    ========================================================= */
 function renderStats() {
   const accuracy = data.totalAnswered > 0 ? Math.round((data.totalCorrect / data.totalAnswered) * 100) : 0;
   const masterPct = Math.round((getMasteredCount() / getTotalTrackable()) * 100);
+  const daysStreak = calcStudyStreak();
 
-  // 分野別進捗
   const allQs = [...QUIZ_DATA, ...OX_DATA, ...CASES_DATA];
   const catStats = CATEGORIES.filter(c => c.id !== 'all').map(c => {
     const items = allQs.filter(q => q.cat === c.id);
@@ -1539,11 +1548,10 @@ function renderStats() {
       if (data.history[q.id]) { okSum += data.history[q.id].ok; ngSum += data.history[q.id].ng; }
     });
     const acc = (okSum + ngSum) > 0 ? Math.round((okSum / (okSum + ngSum)) * 100) : null;
-    const pct = Math.round((mastered / items.length) * 100);
+    const pct = items.length > 0 ? Math.round((mastered / items.length) * 100) : 0;
     return { name: c.name, mastered, total: items.length, pct, acc };
   });
 
-  // 間違えやすい問題ワーストランキング（上位6件）
   const worstList = [...QUIZ_DATA, ...OX_DATA]
     .map(q => ({ q, ng: data.history[q.id]?.ng || 0, ok: data.history[q.id]?.ok || 0 }))
     .filter(x => x.ng > 0)
@@ -1557,7 +1565,7 @@ function renderStats() {
         <div class="stat-box"><div class="stat-val">${data.totalAnswered}</div><div class="stat-lbl">累計解答数</div></div>
         <div class="stat-box"><div class="stat-val" style="color:var(--emerald)">${accuracy}%</div><div class="stat-lbl">通算正答率</div></div>
         <div class="stat-box"><div class="stat-val">${masterPct}%</div><div class="stat-lbl">全体習得率</div></div>
-        <div class="stat-box"><div class="stat-val" style="color:var(--rose)">${data.wrongIds.length}</div><div class="stat-lbl">要復習件数</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--amber)">${daysStreak}日</div><div class="stat-lbl">連続学習日数</div></div>
       </div>
       <label style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:700;cursor:pointer;margin-top:6px;">
         <input type="checkbox" id="autoRemoveChk" ${data.autoRemoveReview ? 'checked' : ''}>
@@ -1585,20 +1593,20 @@ function renderStats() {
         : worstList.map((w, i) => `
           <div class="worst-item">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <span class="cat-tag">#${i+1} ${w.q.id.startsWith('ox')?'○×':'4択'}・${catName(w.q.cat)}</span>
-              <span style="font-size:0.76rem;font-weight:800;color:var(--rose);">×${w.ng}回 / ○${w.ok}回</span>
+              <span class="cat-tag">#${i+1} ${w.q.id.includes('ox')?'○×':'4択'}・${catName(w.q.cat)}</span>
+              <span style="font-size:0.76rem;font-weight:800;color:var(--rose);">❌${w.ng}回 / ✅${w.ok}回</span>
             </div>
             <div style="font-weight:600;margin-bottom:6px;">${w.q.q}</div>
-            <button class="btn btn-outline btn-sm" data-revid="${w.q.id}">この問題をすぐ復習 →</button>
+            <button class="btn btn-outline btn-sm" data-revid="${w.q.id}">今すぐ復習 →</button>
           </div>
         `).join('')
       }
     </div>
 
     <div class="card">
-      <div class="section-title">🕒 最近の学習履歴</div>
+      <div class="section-title">🕒 最近の学習タイムライン</div>
       ${data.sessions.length === 0
-        ? `<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">まだセッション履歴がありません。</p>`
+        ? `<p style="font-size:0.84rem;color:var(--text-muted);margin:0;">まだ学習履歴がありません。</p>`
         : data.sessions.slice(0, 12).map(s => `
           <div class="session-item">
             <span><strong>${s.mode}</strong> <span style="color:var(--text-muted);font-size:0.75rem;">${fmtDate(s.at)}</span></span>
@@ -1609,7 +1617,15 @@ function renderStats() {
     </div>
 
     <div class="card">
-      <div class="section-title">💾 データ管理（バックアップ＆リセット）</div>
+      <div class="section-title">📱 iPhone ⇄ iPad 引き継ぎコード</div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin:0 0 8px;">ワンタップで履歴コードをコピーし、別端末に貼り付けて復元できます。</p>
+      <button class="btn btn-primary btn-block btn-sm" id="copyCodeBtn">📋 引き継ぎコードをコピー</button>
+      <textarea class="code-textarea" id="restoreCodeInput" placeholder="別端末でコピーした引き継ぎコードをここに貼り付け..."></textarea>
+      <button class="btn btn-emerald btn-block btn-sm" id="restoreCodeBtn">🔄 貼り付けたコードから復元する</button>
+    </div>
+
+    <div class="card">
+      <div class="section-title">💾 ファイルバックアップ＆リセット</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-outline btn-sm" id="exportBtn">⬇ JSONエクスポート</button>
         <button class="btn btn-outline btn-sm" id="importBtn">⬆ JSONインポート</button>
@@ -1618,34 +1634,43 @@ function renderStats() {
     </div>
   `;
 
-  document.getElementById('autoRemoveChk').onchange = (e) => {
-    data.autoRemoveReview = e.target.checked;
-    scheduleSave();
-  };
+  document.getElementById('autoRemoveChk').onchange = (e) => { data.autoRemoveReview = e.target.checked; saveData(); };
 
-  // ワーストランキングから直接復習
   appMain.querySelectorAll('[data-revid]').forEach(b => {
     b.onclick = () => {
       const id = b.dataset.revid;
-      if (id.startsWith('ox')) {
+      if (id.includes('ox')) {
         const target = OX_DATA.find(x => x.id === id);
-        if (target) {
-          currentTab = 'ox';
-          oxSession = { list: [target], idx: 0, score: 0, answered: false };
-          render();
-        }
+        if (target) { currentTab = 'ox'; oxSession = { list: [target], idx: 0, score: 0, answered: false }; render(); }
       } else {
         const target = QUIZ_DATA.find(x => x.id === id);
-        if (target) {
-          currentTab = 'quiz';
-          qSession = { list: [target], idx: 0, score: 0, answered: false, choices: shuffle(target.o) };
-          render();
-        }
+        if (target) { currentTab = 'quiz'; qSession = { list: [target], idx: 0, score: 0, answered: false, choices: shuffle(target.o) }; render(); }
       }
     };
   });
 
-  // エクスポート
+  document.getElementById('copyCodeBtn').onclick = () => {
+    try {
+      const code = encodeTransferCode(data);
+      const ok = copyTextFallback(code);
+      showToast(ok ? '引き継ぎコードをコピーしました！' : 'コピーに失敗しました');
+    } catch { showToast('コード生成に失敗しました'); }
+  };
+
+  document.getElementById('restoreCodeBtn').onclick = () => {
+    const val = document.getElementById('restoreCodeInput').value.trim();
+    if (!val) { showToast('引き継ぎコードを貼り付けてください'); return; }
+    try {
+      const parsed = decodeTransferCode(val);
+      if (parsed && typeof parsed.history === 'object') {
+        data = { ...defaultData(), ...parsed };
+        saveData();
+        render();
+        showToast('引き継ぎコードから復元しました！');
+      } else { showToast('コードの形式が正しくありません'); }
+    } catch { showToast('復元できませんでした（コードを確認してください）'); }
+  };
+
   document.getElementById('exportBtn').onclick = () => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -1654,16 +1679,15 @@ function renderStats() {
     a.download = `seikei_master_backup_${new Date().toISOString().slice(0,10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('バックアップファイルを保存しました');
+    showToast('JSONファイルを保存しました');
   };
 
-  // インポート
   document.getElementById('importBtn').onclick = () => document.getElementById('importFileInput').click();
   document.getElementById('resetOpenBtn').onclick = () => document.getElementById('resetModal').classList.add('show');
 }
 
 /* =========================================================
-   10. ルーティング & グローバルイベント
+   14. ルーティング & 初期化
    ========================================================= */
 function render() {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === currentTab));
@@ -1679,18 +1703,8 @@ document.querySelectorAll('.nav-item').forEach(btn => {
   btn.onclick = () => { currentTab = btn.dataset.tab; render(); window.scrollTo(0, 0); };
 });
 
-document.getElementById('themeBtn').onclick = () => {
-  data.theme = data.theme === 'dark' ? 'light' : 'dark';
-  applyTheme();
-  scheduleSave();
-};
-
 document.getElementById('headerWrongBtn').onclick = () => {
-  currentTab = 'quiz';
-  qSession = null;
-  qCfg.cat = 'all';
-  qCfg.filter = 'wrong';
-  render();
+  currentTab = 'quiz'; qSession = null; qCfg.cat = 'all'; qCfg.filter = 'wrong'; render();
 };
 
 document.getElementById('importFileInput').onchange = (e) => {
@@ -1702,16 +1716,9 @@ document.getElementById('importFileInput').onchange = (e) => {
       const parsed = JSON.parse(reader.result);
       if (parsed && typeof parsed.history === 'object') {
         data = { ...defaultData(), ...parsed };
-        applyTheme();
-        scheduleSave();
-        render();
-        showToast('学習データを復元しました！');
-      } else {
-        showToast('ファイル形式が正しくありません');
-      }
-    } catch {
-      showToast('JSONの読み込みに失敗しました');
-    }
+        saveData(); render(); showToast('JSONから復元しました！');
+      } else { showToast('ファイル形式が正しくありません'); }
+    } catch { showToast('JSONの読み込みに失敗しました'); }
   };
   reader.readAsText(file);
   e.target.value = '';
@@ -1720,18 +1727,17 @@ document.getElementById('importFileInput').onchange = (e) => {
 const resetModal = document.getElementById('resetModal');
 document.getElementById('resetCancelBtn').onclick = () => resetModal.classList.remove('show');
 document.getElementById('resetConfirmBtn').onclick = () => {
-  const keepTheme = data.theme;
   data = defaultData();
-  data.theme = keepTheme;
   qSession = null; oxSession = null; caseSession = null;
-  scheduleSave();
+  saveData();
   resetModal.classList.remove('show');
   render();
   showToast('学習履歴をリセットしました');
 };
 
-// 起動
-initStorage();
+loadData();
+updateHeaderUI();
+render();
 </script>
 </body>
 </html>
